@@ -3,102 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>有趣的量子力學｜課程重點整理</title>
+  <title>有趣的量子力學｜第10～12週完整課程筆記</title>
   <script>
     window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-light: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
       --border: #334155;
+      --highlight: #fbbf24;
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
     }
-    .container {
-      max-width: 900px;
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px 36px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 2.2rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    header p {
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
     }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 8px;
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
       color: var(--accent);
     }
-    .subtitle {
-      color: var(--muted);
-      margin-bottom: 32px;
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
     }
-    section {
-      background: var(--card);
+
+    section.week-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
     }
+
+    .week-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
     h2 {
-      margin-top: 0;
-      font-size: 1.35rem;
+      margin: 0 0 20px;
+      font-size: 1.6rem;
+      color: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      padding-bottom: 12px;
     }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
     ul {
-      padding-left: 20px;
+      padding-left: 22px;
+      margin: 10px 0;
     }
+
     li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    code {
-      background: rgba(15, 23, 42, 0.7);
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: #7dd3fc;
+
+    .formula-box {
+      background: #0f172a;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    .callout {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--highlight);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: #0f172a;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <div class="container">
+
+  <header>
     <h1>有趣的量子力學（Interesting Quantum Mechanics）</h1>
-    <p class="subtitle">影片筆記整理：矩陣力學、物質波與薛丁格波動力學</p>
+    <p>第 10 週至第 12 週課程重點完整整理：從海森堡矩陣力學、德布羅意物質波，到薛丁格波動力學與算符非交換性</p>
+  </header>
 
-    <section>
-      <h2>1. 海森堡與矩陣力學、不確定性原理</h2>
+  <nav>
+    <a href="#week10">第 10 週：矩陣力學與不確定性</a>
+    <a href="#week11">第 11 週：德布羅意物質波與駐波</a>
+    <a href="#week12">第 12 週：薛丁格方程式與算符</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- 第 10 週 -->
+    <section id="week10" class="week-card">
+      <span class="week-badge">第 10 週（第10週.mp4）</span>
+      <h2>海森堡與矩陣力學、不確定性原理</h2>
+      <p>海森堡（Werner Heisenberg）提出了歷史上第一種完整的量子力學數學形式——<strong>矩陣力學（Matrix Mechanics）</strong>，徹底改變了物理學家描述微觀物理量的方式。</p>
+
+      <h3>1. 矩陣與非交換性（Non-commutativity）</h3>
       <ul>
-        <li><strong>矩陣與非交換性：</strong>物理量以矩陣表示，且矩陣乘法通常不具交換性（$AB \neq BA$）。</li>
-        <li><strong>觀測電子的權衡：</strong>長波光子動量干擾小但位置較模糊；短波光子位置較準確但打擊效應大、動量較不確定。</li>
-        <li><strong>矩陣力學成果與難點：</strong>成功推導氫原子光譜強度並帶出不確定性原理，但計算繁複。</li>
-        <li><strong>不確定性原理核心：</strong>區分儀器誤差、撞擊干擾與量子本身內在的不確定性。</li>
+        <li><strong>以矩陣表示物理量：</strong>在古典物理中，位置 $x$、動量 $p$、角動量與能量等物理量都是一般的純量或向量；但在矩陣力學中，這些物理量全部改用「矩陣」來表示。</li>
+        <li><strong>矩陣乘法不具交換性：</strong>一般數字相乘滿足交換律（例如 $2 \times 3 = 3 \times 2$），但兩個矩陣 $A$ 與 $B$ 相乘時，順序不同結果通常不同：
+          <div class="formula-box">$$AB \neq BA$$</div>
+        </li>
+        <li><strong>物理意義：</strong>這種數學上的「非交換性」，正是量子世界許多奇特現象（如測量順序影響結果、不確定性原理）的核心數學根源。</li>
+      </ul>
+
+      <h3>2. 用光觀測電子的兩難（長波 vs. 短波）</h3>
+      <p>為了測量電子的位置與動量，我們必須用光子去照射電子並接收散射光，但光波的波長選擇會帶來根本性的權衡：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>觀測光波條件</th>
+            <th>光子能量與打擊效應</th>
+            <th>位置 $x$ 準確度</th>
+            <th>動量 $p$ 準確度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>光波較長</strong>（低頻率）</td>
+            <td>光子能量低，撞擊電子時造成的干擾（打擊效應）小。</td>
+            <td><strong>不準確</strong>（波長太長，只能指出電子所在的大範圍）。</td>
+            <td><strong>較準確</strong>（電子原本的運動狀態幾乎沒被改變）。</td>
+          </tr>
+          <tr>
+            <td><strong>光波較短</strong>（高頻率）</td>
+            <td>光子能量高，撞擊電子後會使電子動量發生劇烈改變。</td>
+            <td><strong>較準確</strong>（波長短，空間解析度高，能精準定位）。</td>
+            <td><strong>不清楚</strong>（電子被高能光子撞歪，動量已大幅偏離原值）。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3. 矩陣力學的成就與計算困難</h3>
+      <ul>
+        <li><strong>重要成功：</strong>成功推導出氫原子光譜的譜線強度（這是舊量子論無法完整解決的難題），並引導出<strong>不確定性原理（Uncertainty Principle）</strong>的新觀念。</li>
+        <li><strong>實際困難：</strong>當時多數物理學家對矩陣代數並不熟悉，且矩陣運算在處理複雜系統時非常繁瑣、計算難度極高。</li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-title">觀念釐清：什麼才是真正的「不確定性原理」？</span>
+        海森堡在早期提出時，曾將三種不同的概念混在一起討論：
+        <ol>
+          <li><strong>觀測機器的誤差</strong>（實驗儀器不夠精密造成的技術限制）。</li>
+          <li><strong>觀測行為打擊造成的誤差</strong>（如上述光子撞擊電子產生的干擾）。</li>
+          <li><strong>量子本身的不確定性</strong>（微觀粒子在數學與物理本質上，就無法同時具備確定的位置與動量）。</li>
+        </ol>
+        現代量子力學已明確釐清：真正的不確定性原理指的是第 3 點——<strong>量子系統本身內在的物理性質限制</strong>，即使有完美無干擾的儀器也無法突破。
+      </div>
+    </section>
+
+    <!-- 第 11 週 -->
+    <section id="week11" class="week-card">
+      <span class="week-badge">第 11 週（第11週.mp4）</span>
+      <h2>德布羅意與物質波、駐波量子化條件</h2>
+      <p>法國物理學家德布羅意（Louis de Broglie）從對稱性思考出發：既然光具有「波粒二象性」，那麼原本被視為純粹粒子的<strong>電子</strong>，是否也同時具有波動性？</p>
+
+      <h3>1. 德布羅意波長公式與尺度比較</h3>
+      <div class="formula-box">$$\lambda = \frac{h}{p}$$</div>
+      <ul>
+        <li>其中 $\lambda$ 為物質波波長、$h$ 為普朗克常數、$p = mv$ 為粒子動量。</li>
+        <li><strong>巨觀物體為何看不到波動性？</strong>以一個質量 $66\text{ kg}$ 的人、用 $1\text{ m/s}$ 的速度行走為例，代入公式算出的波長約為 $10^{-35}\text{ m}$，比原子核還小無數倍，在實驗上完全無法觀測到繞射或干涉。</li>
+        <li><strong>微觀電子的顯著波動性：</strong>若將一顆電子用 $100\text{ V}$ 的電壓加速，其德布羅意波長約為 $0.1\text{ nm}$（$1\text{ \AA}$），正好與晶體原子間距及 X 光波長相當，因此電子在晶體中會產生明顯的波動繞射現象。</li>
+      </ul>
+
+      <h3>2. 駐波（Standing Wave）與量子化條件</h3>
+      <ul>
+        <li><strong>駐波的形成：</strong>當兩列振幅、波長與速率相同，但行進方向相反的波互相疊加時，會形成只在原地上下震盪、波節位置固定不動的<strong>駐波</strong>。</li>
+        <li><strong>一維邊界限制：</strong>若駐波被限制在長度為 $L$ 的區間內，兩端必須是波節，因此總長度 $L$ 必須剛好容納整數個半波長（或對應週期邊界的整數個波長 $L = n\lambda$）。</li>
+        <li><strong>波耳原子模型的圓周駐波：</strong>將電子視為繞著原子核運行的物質波，電子波沿著圓周軌道繞行一圈回到起點時，波峰與波谷必須<strong>順利連接</strong>（相位連續），否則會因破壞性干涉而抵消。這要求圓周長必須是波長的整數倍：
+          <div class="formula-box">$$2\pi r = n\lambda \quad (n = 1, 2, 3, \dots)$$</div>
+          這完美解釋了為何波耳模型中的電子軌道與角動量必須「量子化」。
+        </li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-title">常見迷思破解：物質波的正確物理圖像</span>
+        <ul>
+          <li><strong>錯誤理解 1：</strong>認為「很多顆電子聚在一起」互相推擠才形成波（像水分子組成水波一樣）。</li>
+          <li><strong>錯誤理解 2：</strong>認為「單一電子的運動軌跡彎彎曲曲像波浪一樣前進」。</li>
+          <li><strong>正確觀念：</strong><strong>單一一個電子本身就同時具有粒子性與波動性</strong>。即使一次只發射一顆電子，它依然以波函數的形式在空間中傳播並產生干涉。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 第 12 週 -->
+    <section id="week12" class="week-card">
+      <span class="week-badge">第 12 週（第12週.mp4）</span>
+      <h2>薛丁格方程式、能階與算符非交換性</h2>
+      <p>薛丁格（Erwin Schrödinger）沿著德布羅意物質波的思路，建立了以波動方程為核心的<strong>波動力學（Wave Mechanics）</strong>，並透過「算符」重新詮釋了海森堡的非交換性。</p>
+
+      <h3>1. 波函數 $\psi(x)$ 與定態薛丁格方程式</h3>
+      <ul>
+        <li>薛丁格引入<strong>波函數 $\psi(x)$</strong> 來描述電子在空間中的波動狀態，並寫下著名的定態薛丁格方程式：
+          <div class="formula-box">$$\hat{H}\psi(x) = E\psi(x)$$</div>
+        </li>
+        <li><strong>符號意義：</strong>$\hat{H}$ 是<strong>能量算符（哈密頓算符，Hamiltonian）</strong>，代表系統總能量（動能＋位能）的運算規則；$\psi(x)$ 是系統的波函數；$E$ 則是測量到的能量本徵值。</li>
+      </ul>
+
+      <h3>2. 量子化與氫原子能階</h3>
+      <ul>
+        <li><strong>什麼是量子化（Quantization）？</strong>將古典力學中的物理量（如位置 $x$、動量 $p$、能量 $E$）轉化為量子力學中作用在波函數上的<strong>算符（Operator，通常在符號上方加帽子 $\hat{}$ 表示）</strong>的過程，即稱為量子化。</li>
+        <li><strong>氫原子能階結果：</strong>將庫侖位能代入薛丁格方程式並求解後，自然得出氫原子的量子化能階公式：
+          <div class="formula-box">$$E_n = -\frac{13.6\text{ eV}}{n^2} \quad (n = 1, 2, 3, \dots)$$</div>
+          這與波耳的半古典量子化假設、以及德布羅意的圓周駐波條件在物理結果上完全一致。
+        </li>
+      </ul>
+
+      <h3>3. 為何動量與微分有關？為何 $\hat{x}\hat{p} \neq \hat{p}\hat{x}$？</h3>
+      <ul>
+        <li><strong>動量算符的由來：</strong>考慮一個平面波形式 $\psi(x, t) \propto e^{i(kx - \omega t)}$，將它對空間座標 $x$ 做偏微分，並結合德布羅意關係 $p = \frac{h}{\lambda} = \hbar k$：
+          <div class="formula-box">$$\frac{d}{dx}\psi \propto ik\psi = i\frac{2\pi}{\lambda}\psi = i\frac{p}{\hbar}\psi$$</div>
+          整理後即可看出動量 $p$ 對應到空間微分算符：
+          <div class="formula-box">$$\hat{p} = -i\hbar \frac{d}{dx}$$</div>
+        </li>
+        <li><strong>推導算符的非交換性：</strong>將位置算符 $\hat{x}$（乘以 $x$）與動量算符 $\hat{p}$（對 $x$ 微分）依不同順序作用在任意測試函數 $f(x)$ 上：
+          <ul>
+            <li><strong>先作用 $\hat{p}$ 再作用 $\hat{x}$：</strong>先對 $f(x)$ 微分，再乘以 $x$，得到 $x\left(-i\hbar \frac{df}{dx}\right)$。</li>
+            <li><strong>先作用 $\hat{x}$ 再作用 $\hat{p}$：</strong>先將 $f(x)$ 乘以 $x$ 變成 $x f(x)$，再對整個乘積做微分。根據微積分的<strong>乘法法則（Product Rule）</strong>：
+              <div class="formula-box">$$\frac{d}{dx}[x f(x)] = 1 \cdot f(x) + x \frac{df}{dx}$$</div>
+              多出了一項 $f(x)$！
+            </li>
+          </ul>
+        </li>
+        <li><strong>基本對易關係（Canonical Commutation Relation）：</strong>將兩者相減並消去測試函數 $f(x)$，便得到量子力學最核心的算符關係式：
+          <div class="formula-box">$$\hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$$</div>
+          這證明了薛丁格的波動力學與海森堡的矩陣力學（$AB \neq BA$）在數學本質上是完全等價的。
+        </li>
       </ul>
     </section>
 
-    <section>
-      <h2>2. 德布羅意與物質波、駐波量子化</h2>
-      <ul>
-        <li><strong>德布羅意波長：</strong>$\lambda = \frac{h}{p}$，微觀電子在特定加速電壓下可展現顯著波動性。</li>
-        <li><strong>駐波與量子條件：</strong>長度 $L$ 或圓周軌道上形成穩定駐波需滿足 $L = n\lambda$（整數個波、順利連接）。</li>
-        <li><strong>物質波正確認知：</strong>不是多顆電子組成的波或軌跡彎曲，而是單一電子具有波動性。</li>
-      </ul>
-    </section>
+    <footer>
+      <p>《有趣的量子力學》第 10～12 週重點整理｜Hosted on GitHub Pages</p>
+    </footer>
 
-    <section>
-      <h2>3. 薛丁格方程式、能階與算符非交換性</h2>
-      <ul>
-        <li><strong>薛丁格方程式：</strong>以波函數 $\psi(x)$ 描述電子波動性，$\hat{H}\psi(x) = E\psi(x)$。</li>
-        <li><strong>量子化與氫原子能階：</strong>將物理量轉為算符稱為量子化，氫原子能階為 $E_n = -\frac{13.6\text{ eV}}{n^2}$。</li>
-        <li><strong>微分與非交換性：</strong>動量與空間微分相關，算符作用順序不同導致 $\hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$。</li>
-      </ul>
-    </section>
-  </div>
+  </main>
 </body>
 </html>
