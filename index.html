@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>有趣的量子力學｜課程重點整理</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    code {
+      background: rgba(15, 23, 42, 0.7);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>有趣的量子力學（Interesting Quantum Mechanics）</h1>
+    <p class="subtitle">影片筆記整理：矩陣力學、物質波與薛丁格波動力學</p>
+
+    <section>
+      <h2>1. 海森堡與矩陣力學、不確定性原理</h2>
+      <ul>
+        <li><strong>矩陣與非交換性：</strong>物理量以矩陣表示，且矩陣乘法通常不具交換性（$AB \neq BA$）。</li>
+        <li><strong>觀測電子的權衡：</strong>長波光子動量干擾小但位置較模糊；短波光子位置較準確但打擊效應大、動量較不確定。</li>
+        <li><strong>矩陣力學成果與難點：</strong>成功推導氫原子光譜強度並帶出不確定性原理，但計算繁複。</li>
+        <li><strong>不確定性原理核心：</strong>區分儀器誤差、撞擊干擾與量子本身內在的不確定性。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. 德布羅意與物質波、駐波量子化</h2>
+      <ul>
+        <li><strong>德布羅意波長：</strong>$\lambda = \frac{h}{p}$，微觀電子在特定加速電壓下可展現顯著波動性。</li>
+        <li><strong>駐波與量子條件：</strong>長度 $L$ 或圓周軌道上形成穩定駐波需滿足 $L = n\lambda$（整數個波、順利連接）。</li>
+        <li><strong>物質波正確認知：</strong>不是多顆電子組成的波或軌跡彎曲，而是單一電子具有波動性。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 薛丁格方程式、能階與算符非交換性</h2>
+      <ul>
+        <li><strong>薛丁格方程式：</strong>以波函數 $\psi(x)$ 描述電子波動性，$\hat{H}\psi(x) = E\psi(x)$。</li>
+        <li><strong>量子化與氫原子能階：</strong>將物理量轉為算符稱為量子化，氫原子能階為 $E_n = -\frac{13.6\text{ eV}}{n^2}$。</li>
+        <li><strong>微分與非交換性：</strong>動量與空間微分相關，算符作用順序不同導致 $\hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$。</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
