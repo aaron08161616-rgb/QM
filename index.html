@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>有趣的量子力學｜第10～12週完整課程筆記</title>
+  <title>有趣的量子力學｜第10～12週深度講解與互動動畫</title>
   <script>
     window.MathJax = {
       tex: {
@@ -24,6 +24,8 @@
       --accent-soft: rgba(56, 189, 248, 0.12);
       --border: #334155;
       --highlight: #fbbf24;
+      --success: #34d399;
+      --danger: #f87171;
     }
 
     * {
@@ -35,7 +37,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     header {
@@ -54,7 +56,7 @@
 
     header p {
       margin: 0 auto;
-      max-width: 720px;
+      max-width: 760px;
       color: var(--text-muted);
       font-size: 1.05rem;
     }
@@ -63,13 +65,13 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -77,7 +79,7 @@
       color: var(--text);
       text-decoration: none;
       font-size: 0.95rem;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -90,7 +92,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 36px 20px 80px;
     }
@@ -100,15 +102,15 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 32px;
-      margin-bottom: 32px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      margin-bottom: 36px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
     }
 
     .week-badge {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       font-size: 0.85rem;
       font-weight: 600;
       padding: 4px 12px;
@@ -118,15 +120,15 @@
 
     h2 {
       margin: 0 0 20px;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       color: #ffffff;
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
     }
 
     h3 {
-      margin: 24px 0 10px;
-      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      font-size: 1.22rem;
       color: var(--accent);
     }
 
@@ -152,14 +154,14 @@
       background: var(--surface-light);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px 20px;
-      margin: 18px 0;
+      padding: 18px 22px;
+      margin: 20px 0;
     }
 
     .callout-title {
       font-weight: 700;
       color: var(--highlight);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: block;
     }
 
@@ -181,6 +183,74 @@
       color: var(--accent);
     }
 
+    /* 互動動畫區塊樣式 */
+    .sim-box {
+      background: #0f172a;
+      border: 1px solid #38bdf844;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sim-title {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.sim-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    button.sim-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.sim-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    canvas.sim-canvas {
+      width: 100%;
+      height: 260px;
+      background: #070d19;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .sim-caption {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -194,7 +264,7 @@
 
   <header>
     <h1>有趣的量子力學（Interesting Quantum Mechanics）</h1>
-    <p>第 10 週至第 12 週課程重點完整整理：從海森堡矩陣力學、德布羅意物質波，到薛丁格波動力學與算符非交換性</p>
+    <p>第 10 週至第 12 週深度課程講義與互動模擬：從海森堡矩陣力學、德布羅意物質波，到薛丁格波動力學與算符非交換性</p>
   </header>
 
   <nav>
@@ -205,150 +275,526 @@
 
   <main class="container">
 
-    <!-- 第 10 週 -->
+    <!-- ==================== 第 10 週 ==================== -->
     <section id="week10" class="week-card">
       <span class="week-badge">第 10 週（第10週.mp4）</span>
       <h2>海森堡與矩陣力學、不確定性原理</h2>
-      <p>海森堡（Werner Heisenberg）提出了歷史上第一種完整的量子力學數學形式——<strong>矩陣力學（Matrix Mechanics）</strong>，徹底改變了物理學家描述微觀物理量的方式。</p>
+      <p>1925 年，海森堡（Werner Heisenberg）拋棄了「電子在原子內部沿著古典軌道繞行」這種無法直接觀測的圖像，轉而只從實驗上真正測得到的光譜頻率與強度出發，建立歷史上第一套完整的量子力學——<strong>矩陣力學（Matrix Mechanics）</strong>。</p>
 
-      <h3>1. 矩陣與非交換性（Non-commutativity）</h3>
+      <h3>1. 為什麼物理量會變成矩陣？非交換性（$AB \neq BA$）</h3>
       <ul>
-        <li><strong>以矩陣表示物理量：</strong>在古典物理中，位置 $x$、動量 $p$、角動量與能量等物理量都是一般的純量或向量；但在矩陣力學中，這些物理量全部改用「矩陣」來表示。</li>
-        <li><strong>矩陣乘法不具交換性：</strong>一般數字相乘滿足交換律（例如 $2 \times 3 = 3 \times 2$），但兩個矩陣 $A$ 與 $B$ 相乘時，順序不同結果通常不同：
-          <div class="formula-box">$$AB \neq BA$$</div>
+        <li><strong>從單一數值到躍遷陣列：</strong>在古典物理中，位置 $x$、動量 $p$、角動量與能量在每一瞬間都是一個明確的數字；但在原子躍遷中，每個物理量都同時牽涉到「初態 $n$」與「末態 $m$」兩個能階，因此自然排列成一張二維表格——也就是數學上的<strong>矩陣（Matrix）</strong>。</li>
+        <li><strong>矩陣乘法不具交換性：</strong>一般純量相乘滿足交換律（$2 \times 3 = 3 \times 2$），但兩個矩陣 $A$ 與 $B$ 相乘時，列的內積與行的內積順序不同，結果通常不相等：
+          <div class="formula-box">$$AB \neq BA \quad \Longrightarrow \quad \hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$$</div>
         </li>
-        <li><strong>物理意義：</strong>這種數學上的「非交換性」，正是量子世界許多奇特現象（如測量順序影響結果、不確定性原理）的核心數學根源。</li>
+        <li><strong>核心物理意義：</strong>「先測位置再測動量」與「先測動量再測位置」在量子世界中對應到不同的矩陣運算順序，這正是量子不確定性的數學根源。</li>
       </ul>
 
-      <h3>2. 用光觀測電子的兩難（長波 vs. 短波）</h3>
-      <p>為了測量電子的位置與動量，我們必須用光子去照射電子並接收散射光，但光波的波長選擇會帶來根本性的權衡：</p>
+      <h3>2. 伽瑪射線顯微鏡思想實驗：用光觀測電子的兩難</h3>
+      <p>我們要「看見」一顆電子，必須發射光子去撞擊它並接收散射光。光的波長 $\lambda$ 決定了空間解析度，而光子的動量 $p_{\text{photon}} = \frac{h}{\lambda}$ 則決定了撞擊力道：</p>
       <table>
         <thead>
           <tr>
             <th>觀測光波條件</th>
-            <th>光子能量與打擊效應</th>
-            <th>位置 $x$ 準確度</th>
-            <th>動量 $p$ 準確度</th>
+            <th>光子能量與撞擊效應</th>
+            <th>位置不確定度 $\Delta x$</th>
+            <th>動量不確定度 $\Delta p$</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>光波較長</strong>（低頻率）</td>
-            <td>光子能量低，撞擊電子時造成的干擾（打擊效應）小。</td>
-            <td><strong>不準確</strong>（波長太長，只能指出電子所在的大範圍）。</td>
-            <td><strong>較準確</strong>（電子原本的運動狀態幾乎沒被改變）。</td>
+            <td><strong>光波較長</strong>（如紅光／無線電波）</td>
+            <td>光子能量 $E = hc/\lambda$ 較低，對電子造成的反衝打擊微弱。</td>
+            <td><strong>大（不準確）</strong>：繞射極限大，只能知道電子在一個大範圍內。</td>
+            <td><strong>小（較準確）</strong>：電子原本的動量幾乎沒有被改變。</td>
           </tr>
           <tr>
-            <td><strong>光波較短</strong>（高頻率）</td>
-            <td>光子能量高，撞擊電子後會使電子動量發生劇烈改變。</td>
-            <td><strong>較準確</strong>（波長短，空間解析度高，能精準定位）。</td>
-            <td><strong>不清楚</strong>（電子被高能光子撞歪，動量已大幅偏離原值）。</td>
+            <td><strong>光波較短</strong>（如藍紫光／X光／$\gamma$ 射線）</td>
+            <td>光子能量極高，撞擊電子時會將巨大動量傳遞給電子。</td>
+            <td><strong>小（較準確）</strong>：波長短，能精準鎖定電子當下的空間座標。</td>
+            <td><strong>大（不清楚）</strong>：電子被高能光子撞飛，散射後的動量劇烈變化。</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>3. 矩陣力學的成就與計算困難</h3>
+      <!-- 第 10 週互動動畫 -->
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">互動動畫模擬：光子觀測電子的位置與動量權衡</span>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="btn-long-wave" onclick="setPhotonMode('long')">切換：長波長光（低能量）</button>
+            <button class="sim-btn" id="btn-short-wave" onclick="setPhotonMode('short')">切換：短波長光（高能量）</button>
+            <button class="sim-btn" onclick="firePhoton()">重新發射光子</button>
+          </div>
+        </div>
+        <canvas id="canvas-w10" class="sim-canvas"></canvas>
+        <div class="sim-caption" id="caption-w10">
+          目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\Delta x$ 大）；但光子撞擊電子後，電子幾乎維持原方向前進（$\Delta p$ 小）。
+        </div>
+      </div>
+
+      <h3>3. 矩陣力學的歷史成就與計算瓶頸</h3>
       <ul>
-        <li><strong>重要成功：</strong>成功推導出氫原子光譜的譜線強度（這是舊量子論無法完整解決的難題），並引導出<strong>不確定性原理（Uncertainty Principle）</strong>的新觀念。</li>
-        <li><strong>實際困難：</strong>當時多數物理學家對矩陣代數並不熟悉，且矩陣運算在處理複雜系統時非常繁瑣、計算難度極高。</li>
+        <li><strong>重要突破：</strong>不僅重現了氫原子能階，更成功計算出波耳舊量子論無法預測的<strong>光譜線躍遷強度（亮暗程度）</strong>，並引導海森堡於 1927 年提出<strong>不確定性原理（$\Delta x \Delta p \ge \frac{\hbar}{2}$）</strong>。</li>
+        <li><strong>實際困難：</strong>當時多數物理學家對矩陣代數十分陌生，且面對多電子原子或連續系統時，無窮維矩陣的運算極為繁瑣。</li>
       </ul>
 
       <div class="callout">
-        <span class="callout-title">觀念釐清：什麼才是真正的「不確定性原理」？</span>
-        海森堡在早期提出時，曾將三種不同的概念混在一起討論：
+        <span class="callout-title">深度觀念釐清：區分三種不同層次的「不確定性」</span>
+        海森堡早期演講時曾將以下三件事混為一談，現代量子力學已做出嚴格區分：
         <ol>
-          <li><strong>觀測機器的誤差</strong>（實驗儀器不夠精密造成的技術限制）。</li>
-          <li><strong>觀測行為打擊造成的誤差</strong>（如上述光子撞擊電子產生的干擾）。</li>
-          <li><strong>量子本身的不確定性</strong>（微觀粒子在數學與物理本質上，就無法同時具備確定的位置與動量）。</li>
+          <li><strong>觀測儀器的技術誤差：</strong>尺的刻度不夠細、感測器雜訊等工程限制（可隨科技進步縮小）。</li>
+          <li><strong>觀測行為的物理干擾（Observer Effect）：</strong>光子撞擊電子造成的反衝干擾（屬於測量交互作用）。</li>
+          <li><strong>量子系統內在的不確定性（Intrinsic Uncertainty）：</strong>即使在不做任何撞擊測量之前，粒子的位置波包與動量波包在傅立葉轉換關係下，本質上就無法同時收斂成無限窄的尖峰。<strong>這第 3 點才是真正的不確定性原理。</strong></li>
         </ol>
-        現代量子力學已明確釐清：真正的不確定性原理指的是第 3 點——<strong>量子系統本身內在的物理性質限制</strong>，即使有完美無干擾的儀器也無法突破。
       </div>
     </section>
 
-    <!-- 第 11 週 -->
+    <!-- ==================== 第 11 週 ==================== -->
     <section id="week11" class="week-card">
       <span class="week-badge">第 11 週（第11週.mp4）</span>
       <h2>德布羅意與物質波、駐波量子化條件</h2>
-      <p>法國物理學家德布羅意（Louis de Broglie）從對稱性思考出發：既然光具有「波粒二象性」，那麼原本被視為純粹粒子的<strong>電子</strong>，是否也同時具有波動性？</p>
+      <p>1924 年，法國物理學家德布羅意（Louis de Broglie）在博士論文中提出大膽的對稱性假說：既然「光波」在光電效應與康普頓散射中表現出粒子性（光子），那麼原本被視為純粹粒子的<strong>電子與所有物質</strong>，也應該具有波動性——稱為<strong>物質波（Matter Wave）</strong>。</p>
 
-      <h3>1. 德布羅意波長公式與尺度比較</h3>
-      <div class="formula-box">$$\lambda = \frac{h}{p}$$</div>
+      <h3>1. 德布羅意波長公式與巨觀／微觀尺度對比</h3>
+      <div class="formula-box">$$\lambda = \frac{h}{p} = \frac{h}{mv}$$</div>
       <ul>
-        <li>其中 $\lambda$ 為物質波波長、$h$ 為普朗克常數、$p = mv$ 為粒子動量。</li>
-        <li><strong>巨觀物體為何看不到波動性？</strong>以一個質量 $66\text{ kg}$ 的人、用 $1\text{ m/s}$ 的速度行走為例，代入公式算出的波長約為 $10^{-35}\text{ m}$，比原子核還小無數倍，在實驗上完全無法觀測到繞射或干涉。</li>
-        <li><strong>微觀電子的顯著波動性：</strong>若將一顆電子用 $100\text{ V}$ 的電壓加速，其德布羅意波長約為 $0.1\text{ nm}$（$1\text{ \AA}$），正好與晶體原子間距及 X 光波長相當，因此電子在晶體中會產生明顯的波動繞射現象。</li>
-      </ul>
-
-      <h3>2. 駐波（Standing Wave）與量子化條件</h3>
-      <ul>
-        <li><strong>駐波的形成：</strong>當兩列振幅、波長與速率相同，但行進方向相反的波互相疊加時，會形成只在原地上下震盪、波節位置固定不動的<strong>駐波</strong>。</li>
-        <li><strong>一維邊界限制：</strong>若駐波被限制在長度為 $L$ 的區間內，兩端必須是波節，因此總長度 $L$ 必須剛好容納整數個半波長（或對應週期邊界的整數個波長 $L = n\lambda$）。</li>
-        <li><strong>波耳原子模型的圓周駐波：</strong>將電子視為繞著原子核運行的物質波，電子波沿著圓周軌道繞行一圈回到起點時，波峰與波谷必須<strong>順利連接</strong>（相位連續），否則會因破壞性干涉而抵消。這要求圓周長必須是波長的整數倍：
-          <div class="formula-box">$$2\pi r = n\lambda \quad (n = 1, 2, 3, \dots)$$</div>
-          這完美解釋了為何波耳模型中的電子軌道與角動量必須「量子化」。
+        <li>其中 $\lambda$ 為物質波波長、$h \approx 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ 為普朗克常數、$p = mv$ 為粒子動量。</li>
+        <li><strong>為什麼日常生活中感受不到人的波動性？</strong>以質量 $m = 66\text{ kg}$ 的人、用 $v = 1\text{ m/s}$ 步行計算：
+          <div class="formula-box">$$\lambda = \frac{6.626 \times 10^{-34}}{66 \times 1} \approx 1.0 \times 10^{-35}\text{ m}$$</div>
+          這個波長比原子核（$10^{-15}\text{ m}$）還要小 20 個數量級，世界上沒有任何狹縫能讓它產生繞射，因此巨觀物體表現得像純粹的牛頓粒子。
+        </li>
+        <li><strong>微觀電子為何展現明顯波動性？</strong>當一顆質量 $m_e \approx 9.11 \times 10^{-31}\text{ kg}$ 的電子經過 $V = 100\text{ V}$ 電壓加速後，動能 $K = eV$，算出的波長為：
+          <div class="formula-box">$$\lambda = \frac{h}{\sqrt{2 m_e e V}} \approx 0.12\text{ nm} \ (1.2\text{ \AA})$$</div>
+          這恰好與晶體中原子排列的間距（約 $0.1\sim 0.3\text{ nm}$）以及 X 光波長同一尺度，因此電子束射向晶體時會產生清晰的繞射環（戴維森-革末實驗證實）。
         </li>
       </ul>
 
+      <h3>2. 駐波（Standing Wave）與波耳軌道的量子化</h3>
+      <ul>
+        <li><strong>駐波的物理機制：</strong>兩列振幅、波長與速率相同但行進方向相反的波疊加時，波形不會向前傳遞能量，而是在原地上下振盪，波節（振幅永遠為零的點）固定不動。</li>
+        <li><strong>一維箱中駐波：</strong>長度為 $L$ 的弦兩端固定時，必須滿足 $L = n \frac{\lambda}{2}$；若為週期性邊界則滿足 $L = n\lambda$。</li>
+        <li><strong>原子圓周軌道上的駐波閉合條件：</strong>將電子波想像成沿著半徑為 $r$ 的圓周軌道前進。電子繞行一圈（周長 $2\pi r$）回到起點時，波的相位必須<strong>頭尾順利連接</strong>。若不是整數個波長，每一圈的波峰與波谷就會互相錯開並產生破壞性干涉而自我抵消；唯有滿足整數倍波長才能形成穩定存在的定態：
+          <div class="formula-box">$$2\pi r = n\lambda = n\frac{h}{p} \quad \Longrightarrow \quad L_{\text{角動量}} = r p = n\frac{h}{2\pi} = n\hbar \quad (n = 1, 2, 3, \dots)$$</div>
+          德布羅意僅用「駐波頭尾相接」的幾何條件，就直接推導出了波耳當年憑空假設的角動量量子化公式！
+        </li>
+      </ul>
+
+      <!-- 第 11 週互動動畫 -->
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">互動動畫模擬：圓周軌道上的電子駐波（相長 vs. 破壞性干涉）</span>
+          <div class="sim-controls">
+            <button class="sim-btn" onclick="setWaveN(2)">n = 2（穩定）</button>
+            <button class="sim-btn active" id="btn-n3" onclick="setWaveN(3)">n = 3（穩定）</button>
+            <button class="sim-btn" onclick="setWaveN(4)">n = 4（穩定）</button>
+            <button class="sim-btn" onclick="setWaveN(3.5)">n = 3.5（頭尾錯開抵消）</button>
+          </div>
+        </div>
+        <canvas id="canvas-w11" class="sim-canvas"></canvas>
+        <div class="sim-caption" id="caption-w11">
+          目前設定：<strong>n = 3（整數個波長）</strong> — 軌道圓周剛好容納 3 個完整波長，波峰與波谷頭尾完美相接，形成穩定駐波（允許存在的能階）。
+        </div>
+      </div>
+
       <div class="callout">
-        <span class="callout-title">常見迷思破解：物質波的正確物理圖像</span>
+        <span class="callout-title">常見迷思破解：單一電子就是波，不需要「一群電子」</span>
         <ul>
-          <li><strong>錯誤理解 1：</strong>認為「很多顆電子聚在一起」互相推擠才形成波（像水分子組成水波一樣）。</li>
-          <li><strong>錯誤理解 2：</strong>認為「單一電子的運動軌跡彎彎曲曲像波浪一樣前進」。</li>
-          <li><strong>正確觀念：</strong><strong>單一一個電子本身就同時具有粒子性與波動性</strong>。即使一次只發射一顆電子，它依然以波函數的形式在空間中傳播並產生干涉。</li>
+          <li><strong>迷思 1（群體波誤解）：</strong>以為物質波像海浪一樣，需要無數顆電子聚在一起互相推擠才能形成波動。</li>
+          <li><strong>迷思 2（蛇行軌跡誤解）：</strong>以為單一電子是像小蛇一樣「沿著波浪曲線軌跡爬行」。</li>
+          <li><strong>正確物理圖像：</strong>即使實驗室一次只發射<strong>一顆電子</strong>通過雙狹縫，累積足夠多顆單一電子後，螢幕上依然會出現明暗相間的干涉條紋。<strong>每一顆單獨的電子本身就同時具備粒子性與波動性。</strong></li>
         </ul>
       </div>
     </section>
 
-    <!-- 第 12 週 -->
+    <!-- ==================== 第 12 週 ==================== -->
     <section id="week12" class="week-card">
       <span class="week-badge">第 12 週（第12週.mp4）</span>
       <h2>薛丁格方程式、能階與算符非交換性</h2>
-      <p>薛丁格（Erwin Schrödinger）沿著德布羅意物質波的思路，建立了以波動方程為核心的<strong>波動力學（Wave Mechanics）</strong>，並透過「算符」重新詮釋了海森堡的非交換性。</p>
+      <p>1926 年，奧地利物理學家薛丁格（Erwin Schrödinger）受到德布羅意物質波的啟發，思考：「既然電子是波，那麼描述這個波隨時間與空間演化的波動方程式是什麼？」由此創立了<strong>波動力學（Wave Mechanics）</strong>。</p>
 
       <h3>1. 波函數 $\psi(x)$ 與定態薛丁格方程式</h3>
       <ul>
-        <li>薛丁格引入<strong>波函數 $\psi(x)$</strong> 來描述電子在空間中的波動狀態，並寫下著名的定態薛丁格方程式：
-          <div class="formula-box">$$\hat{H}\psi(x) = E\psi(x)$$</div>
+        <li><strong>波函數的物理意義（波恩機率詮釋）：</strong>薛丁格引入複數波函數 $\psi(x,t)$ 描述電子狀態。波函數本身無法直接測量，但它的絕對值平方 $|\psi(x)|^2 = \psi^*(x)\psi(x)$ 代表在位置 $x$ 附近找到電子的<strong>機率密度（Probability Density）</strong>。</li>
+        <li><strong>定態薛丁格方程式（Time-Independent Schrödinger Equation）：</strong>當位能 $V(x)$ 不隨時間改變時，方程式寫為本徵值形式：
+          <div class="formula-box">$$\hat{H}\psi(x) = E\psi(x) \quad \Longrightarrow \quad \left[-\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\right]\psi(x) = E\psi(x)$$</div>
+          其中 $\hat{H}$ 為<strong>哈密頓算符（能量算符，總能量 = 動能算符 + 位能算符）</strong>，$E$ 為該定態對應的確定能量值。
         </li>
-        <li><strong>符號意義：</strong>$\hat{H}$ 是<strong>能量算符（哈密頓算符，Hamiltonian）</strong>，代表系統總能量（動能＋位能）的運算規則；$\psi(x)$ 是系統的波函數；$E$ 則是測量到的能量本徵值。</li>
       </ul>
 
-      <h3>2. 量子化與氫原子能階</h3>
+      <h3>2. 量子化（Quantization）與氫原子能階</h3>
       <ul>
-        <li><strong>什麼是量子化（Quantization）？</strong>將古典力學中的物理量（如位置 $x$、動量 $p$、能量 $E$）轉化為量子力學中作用在波函數上的<strong>算符（Operator，通常在符號上方加帽子 $\hat{}$ 表示）</strong>的過程，即稱為量子化。</li>
-        <li><strong>氫原子能階結果：</strong>將庫侖位能代入薛丁格方程式並求解後，自然得出氫原子的量子化能階公式：
+        <li><strong>什麼是「量子化」？</strong>將古典力學中的物理量（位置 $x$、動量 $p$、能量 $E$）替換為作用在波函數上的數學<strong>算符（Operator，符號上方加帽子 $\hat{}$）</strong>的程序，即稱為量子化：
+          <div class="formula-box">$$x \longrightarrow \hat{x} = x \cdot \quad , \qquad p \longrightarrow \hat{p} = -i\hbar\frac{d}{dx} \quad , \qquad E = \frac{p^2}{2m} + V(x) \longrightarrow \hat{H} = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)$$</div>
+        </li>
+        <li><strong>氫原子能階的自然湧現：</strong>將庫侖靜電位能 $V(r) = -\frac{e^2}{4\pi\varepsilon_0 r}$ 代入三維薛丁格方程式，並要求波函數在無窮遠處收斂為零（物理可歸一化條件），不需要額外人為假設，數學解自然給出氫原子能階：
           <div class="formula-box">$$E_n = -\frac{13.6\text{ eV}}{n^2} \quad (n = 1, 2, 3, \dots)$$</div>
-          這與波耳的半古典量子化假設、以及德布羅意的圓周駐波條件在物理結果上完全一致。
         </li>
       </ul>
 
-      <h3>3. 為何動量與微分有關？為何 $\hat{x}\hat{p} \neq \hat{p}\hat{x}$？</h3>
+      <!-- 第 12 週互動動畫 -->
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">互動動畫模擬：束縛態波函數 $\psi_n(x)$ 與機率密度 $|\psi_n(x)|^2$</span>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="btn-psi1" onclick="setPsiN(1)">基態 n = 1</button>
+            <button class="sim-btn" id="btn-psi2" onclick="setPsiN(2)">第一激發態 n = 2</button>
+            <button class="sim-btn" id="btn-psi3" onclick="setPsiN(3)">第二激發態 n = 3</button>
+            <button class="sim-btn" id="btn-psi4" onclick="setPsiN(4)">第三激發態 n = 4</button>
+          </div>
+        </div>
+        <canvas id="canvas-w12" class="sim-canvas"></canvas>
+        <div class="sim-caption" id="caption-w12">
+          目前量子數：<strong>n = 1（基態）</strong> — 青色曲線為隨時間相位振盪的波函數實部 $\text{Re}[\psi_1(x,t)]$；黃色曲線為固定不變的機率密度 $|\psi_1(x)|^2$（在中央找到電子的機率最高）。
+        </div>
+      </div>
+
+      <h3>3. 數學推導：為何動量是微分？為何 $\hat{x}\hat{p} \neq \hat{p}\hat{x}$？</h3>
       <ul>
-        <li><strong>動量算符的由來：</strong>考慮一個平面波形式 $\psi(x, t) \propto e^{i(kx - \omega t)}$，將它對空間座標 $x$ 做偏微分，並結合德布羅意關係 $p = \frac{h}{\lambda} = \hbar k$：
-          <div class="formula-box">$$\frac{d}{dx}\psi \propto ik\psi = i\frac{2\pi}{\lambda}\psi = i\frac{p}{\hbar}\psi$$</div>
-          整理後即可看出動量 $p$ 對應到空間微分算符：
-          <div class="formula-box">$$\hat{p} = -i\hbar \frac{d}{dx}$$</div>
+        <li><strong>步驟一：從平面波看出動量與微分的關係</strong>
+          考慮自由粒子的平面波 $\psi(x,t) = A e^{i(kx - \omega t)}$，其中波數 $k = \frac{2\pi}{\lambda}$。結合德布羅意關係 $p = \frac{h}{\lambda} = \hbar k$，對空間座標 $x$ 做一次微分：
+          <div class="formula-box">$$\frac{\partial \psi}{\partial x} = ik\psi = i\frac{p}{\hbar}\psi \quad \Longrightarrow \quad \left(-i\hbar\frac{\partial}{\partial x}\right)\psi = p\psi$$</div>
+          因此量子力學中的動量算符必須定義為 $\hat{p} = -i\hbar\frac{d}{dx}$。
         </li>
-        <li><strong>推導算符的非交換性：</strong>將位置算符 $\hat{x}$（乘以 $x$）與動量算符 $\hat{p}$（對 $x$ 微分）依不同順序作用在任意測試函數 $f(x)$ 上：
+        <li><strong>步驟二：測試兩個算符的作用順序（讓它們作用在任意測試函數 $f(x)$ 上）</strong>
           <ul>
-            <li><strong>先作用 $\hat{p}$ 再作用 $\hat{x}$：</strong>先對 $f(x)$ 微分，再乘以 $x$，得到 $x\left(-i\hbar \frac{df}{dx}\right)$。</li>
-            <li><strong>先作用 $\hat{x}$ 再作用 $\hat{p}$：</strong>先將 $f(x)$ 乘以 $x$ 變成 $x f(x)$，再對整個乘積做微分。根據微積分的<strong>乘法法則（Product Rule）</strong>：
-              <div class="formula-box">$$\frac{d}{dx}[x f(x)] = 1 \cdot f(x) + x \frac{df}{dx}$$</div>
-              多出了一項 $f(x)$！
+            <li><strong>情況 A（先 $\hat{p}$ 後 $\hat{x}$）：</strong>先對 $f(x)$ 微分，再乘以 $x$：
+              $$\hat{x}\hat{p}\,f(x) = x\left(-i\hbar\frac{df}{dx}\right) = -i\hbar\,x\frac{df}{dx}$$
+            </li>
+            <li><strong>情況 B（先 $\hat{x}$ 後 $\hat{p}$）：</strong>先將 $f(x)$ 乘以 $x$ 變成 $[x f(x)]$，再對整體做微分（必須使用微積分<strong>乘法法則 Product Rule</strong>）：
+              $$\hat{p}\hat{x}\,f(x) = -i\hbar\frac{d}{dx}[x f(x)] = -i\hbar\left(1 \cdot f(x) + x\frac{df}{dx}\right) = -i\hbar f(x) - i\hbar\,x\frac{df}{dx}$$
             </li>
           </ul>
         </li>
-        <li><strong>基本對易關係（Canonical Commutation Relation）：</strong>將兩者相減並消去測試函數 $f(x)$，便得到量子力學最核心的算符關係式：
-          <div class="formula-box">$$\hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$$</div>
-          這證明了薛丁格的波動力學與海森堡的矩陣力學（$AB \neq BA$）在數學本質上是完全等價的。
+        <li><strong>步驟三：兩者相減得出基本對易關係（Canonical Commutation Relation）</strong>
+          <div class="formula-box">$$(\hat{x}\hat{p} - \hat{p}\hat{x})f(x) = \left(-i\hbar\,x\frac{df}{dx}\right) - \left(-i\hbar f(x) - i\hbar\,x\frac{df}{dx}\right) = i\hbar f(x)$$</div>
+          拿掉測試函數 $f(x)$ 後，便得到量子力學最核心的算符關係式：
+          <div class="formula-box">$$[\hat{x}, \hat{p}] \equiv \hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar \neq 0$$</div>
+          這完美證明了：薛丁格的「微分算符波動力學」與海森堡的「非交換矩陣力學」（$AB \neq BA$），在數學結構上是完全等價的兩種語言！
         </li>
       </ul>
     </section>
 
     <footer>
-      <p>《有趣的量子力學》第 10～12 週重點整理｜Hosted on GitHub Pages</p>
+      <p>《有趣的量子力學》第 10～12 週深度講義與互動模擬｜Hosted on GitHub Pages</p>
     </footer>
 
   </main>
+
+  <script>
+    // ==========================================
+    // 第 10 週動畫：光子觀測電子的位置與動量權衡
+    // ==========================================
+    const c10 = document.getElementById('canvas-w10');
+    const ctx10 = c10.getContext('2d');
+    let photonMode = 'long'; // 'long' or 'short'
+    let sim10Time = 0;
+
+    function resizeCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      return { w: rect.width, h: rect.height };
+    }
+
+    function setPhotonMode(mode) {
+      photonMode = mode;
+      sim10Time = 0;
+      document.getElementById('btn-long-wave').classList.toggle('active', mode === 'long');
+      document.getElementById('btn-short-wave').classList.toggle('active', mode === 'short');
+      const cap = document.getElementById('caption-w10');
+      if (mode === 'long') {
+        cap.innerHTML = '目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\\Delta x$ 大，虛線光圈範圍寬）；但光子能量低，撞擊後電子幾乎維持原方向前進（$\\Delta p$ 小）。';
+      } else {
+        cap.innerHTML = '目前模式：<strong>短波長光（藍紫光）</strong> — 波長極短，能精準定位電子（$\\Delta x$ 小，光圈緊縮）；但高能量光子猛烈撞擊電子，導致電子散射偏折劇烈（$\\Delta p$ 大）。';
+      }
+      if (window.MathJax) MathJax.typesetPromise([cap]);
+    }
+
+    function firePhoton() {
+      sim10Time = 0;
+    }
+
+    function drawW10() {
+      const { w, h } = resizeCanvas(c10);
+      ctx10.clearRect(0, 0, w, h);
+
+      const centerX = w * 0.5;
+      const centerY = h * 0.55;
+      const hitTime = 110;
+      sim10Time = (sim10Time + 1.4) % 240;
+
+      // 畫座標軸提示
+      ctx10.strokeStyle = '#1e293b';
+      ctx10.lineWidth = 1;
+      ctx10.beginPath();
+      ctx10.moveTo(20, centerY);
+      ctx10.lineTo(w - 20, centerY);
+      ctx10.stroke();
+
+      // 電子位置計算
+      let ex, ey;
+      if (sim10Time < hitTime) {
+        ex = centerX - (hitTime - sim10Time) * 1.1;
+        ey = centerY;
+      } else {
+        const dt = sim10Time - hitTime;
+        if (photonMode === 'long') {
+          ex = centerX + dt * 1.15;
+          ey = centerY - dt * 0.12; // 輕微偏折
+        } else {
+          ex = centerX + dt * 1.7;
+          ey = centerY - dt * 0.95; // 劇烈撞飛
+        }
+      }
+
+      // 畫入射光子波包（從下方往上射向 centerX, centerY）
+      if (sim10Time <= hitTime + 15) {
+        const py = h - (sim10Time / hitTime) * (h - centerY);
+        const waveLen = photonMode === 'long' ? 28 : 9;
+        const amp = photonMode === 'long' ? 14 : 9;
+        ctx10.strokeStyle = photonMode === 'long' ? '#f87171' : '#818cf8';
+        ctx10.lineWidth = 2.5;
+        ctx10.beginPath();
+        for (let y = py; y < Math.min(h, py + 75); y += 2) {
+          const x = centerX + Math.sin((y - py) * (2 * Math.PI / waveLen)) * amp;
+          if (y === py) ctx10.moveTo(x, y);
+          else ctx10.lineTo(x, y);
+        }
+        ctx10.stroke();
+      }
+
+      // 撞擊瞬間顯示位置不確定範圍 Δx
+      if (sim10Time >= hitTime - 5) {
+        const blurRadius = photonMode === 'long' ? 58 : 16;
+        ctx10.strokeStyle = photonMode === 'long' ? 'rgba(248, 113, 113, 0.7)' : 'rgba(56, 189, 248, 0.85)';
+        ctx10.setLineDash([5, 5]);
+        ctx10.lineWidth = 2;
+        ctx10.beginPath();
+        ctx10.arc(centerX, centerY, blurRadius, 0, Math.PI * 2);
+        ctx10.stroke();
+        ctx10.setLineDash([]);
+
+        ctx10.fillStyle = '#94a3b8';
+        ctx10.font = '13px sans-serif';
+        ctx10.fillText(photonMode === 'long' ? '位置範圍 Δx 很大（模糊）' : '位置範圍 Δx 很小（精準）', centerX - 65, centerY + blurRadius + 18);
+      }
+
+      // 畫原本預期虛線軌跡 vs 實際散射軌跡
+      if (sim10Time >= hitTime) {
+        ctx10.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx10.setLineDash([4, 4]);
+        ctx10.beginPath();
+        ctx10.moveTo(centerX, centerY);
+        ctx10.lineTo(centerX + 160, centerY);
+        ctx10.stroke();
+        ctx10.setLineDash([]);
+
+        ctx10.fillStyle = photonMode === 'long' ? '#34d399' : '#fbbf24';
+        ctx10.font = '13px sans-serif';
+        ctx10.fillText(photonMode === 'long' ? '動量變化 Δp 很小' : '動量劇烈改變 Δp 很大！', ex + 12, ey - 10);
+      }
+
+      // 畫電子本體
+      ctx10.fillStyle = '#38bdf8';
+      ctx10.beginPath();
+      ctx10.arc(ex, ey, 8, 0, Math.PI * 2);
+      ctx10.fill();
+      ctx10.fillStyle = '#ffffff';
+      ctx10.font = 'bold 12px sans-serif';
+      ctx10.fillText('e⁻', ex - 7, ey + 4);
+
+      requestAnimationFrame(drawW10);
+    }
+
+    // ==========================================
+    // 第 11 週動畫：圓周駐波量子化
+    // ==========================================
+    const c11 = document.getElementById('canvas-w11');
+    const ctx11 = c11.getContext('2d');
+    let waveN = 3;
+    let sim11Phase = 0;
+
+    function setWaveN(n) {
+      waveN = n;
+      document.querySelectorAll('#week11 .sim-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.includes(`n = ${n}（`));
+      });
+      const cap = document.getElementById('caption-w11');
+      if (Number.isInteger(n)) {
+        cap.innerHTML = `目前設定：<strong>n = ${n}（整數個波長）</strong> — 軌道圓周剛好容納 ${n} 個完整波長，波峰與波谷頭尾完美相接，形成穩定駐波（允許存在的能階）。`;
+      } else {
+        cap.innerHTML = `目前設定：<strong>n = ${n}（非整數波長）</strong> — 繞行一圈回到起點（右側紅點處）時相位不連續，波峰撞上波谷產生破壞性干涉，無法穩定存在！`;
+      }
+    }
+
+    function drawW11() {
+      const { w, h } = resizeCanvas(c11);
+      ctx11.clearRect(0, 0, w, h);
+      sim11Phase += 0.06;
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const baseR = Math.min(w, h) * 0.32;
+      const amp = 16 * Math.cos(sim11Phase);
+      const isInteger = Number.isInteger(waveN);
+
+      // 畫原子核
+      ctx11.fillStyle = '#fbbf24';
+      ctx11.beginPath();
+      ctx11.arc(cx, cy, 10, 0, Math.PI * 2);
+      ctx11.fill();
+      ctx11.fillStyle = '#94a3b8';
+      ctx11.font = '12px sans-serif';
+      ctx11.fillText('原子核', cx - 18, cy + 25);
+
+      // 畫基準圓周虛線
+      ctx11.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+      ctx11.setLineDash([4, 4]);
+      ctx11.beginPath();
+      ctx11.arc(cx, cy, baseR, 0, Math.PI * 2);
+      ctx11.stroke();
+      ctx11.setLineDash([]);
+
+      // 畫電子物質波
+      ctx11.strokeStyle = isInteger ? '#34d399' : '#f87171';
+      ctx11.lineWidth = 3;
+      ctx11.beginPath();
+      const steps = 360;
+      for (let i = 0; i <= steps; i++) {
+        const theta = (i / steps) * Math.PI * 2;
+        const r = baseR + amp * Math.sin(waveN * theta);
+        const x = cx + r * Math.cos(theta);
+        const y = cy + r * Math.sin(theta);
+        if (i === 0) ctx11.moveTo(x, y);
+        else ctx11.lineTo(x, y);
+      }
+      ctx11.stroke();
+
+      // 標示起點與終點銜接處 (theta = 0 與 theta = 2pi)
+      const startX = cx + baseR;
+      const startY = cy;
+      const endR = baseR + amp * Math.sin(waveN * Math.PI * 2);
+      const endX = cx + endR;
+      const endY = cy;
+
+      ctx11.fillStyle = '#38bdf8';
+      ctx11.beginPath();
+      ctx11.arc(startX, startY, 5, 0, Math.PI * 2);
+      ctx11.fill();
+
+      if (!isInteger) {
+        ctx11.fillStyle = '#f87171';
+        ctx11.beginPath();
+        ctx11.arc(endX, endY, 5, 0, Math.PI * 2);
+        ctx11.fill();
+        ctx11.font = 'bold 13px sans-serif';
+        ctx11.fillText('頭尾相位斷裂（破壞性干涉）', endX + 12, endY + 4);
+      } else {
+        ctx11.fillStyle = '#34d399';
+        ctx11.font = 'bold 13px sans-serif';
+        ctx11.fillText('頭尾完美閉合（穩定駐波）', startX + 12, startY + 4);
+      }
+
+      requestAnimationFrame(drawW11);
+    }
+
+    // ==========================================
+    // 第 12 週動畫：束縛態波函數與機率密度
+    // ==========================================
+    const c12 = document.getElementById('canvas-w12');
+    const ctx12 = c12.getContext('2d');
+    let psiN = 1;
+    let sim12Time = 0;
+
+    function setPsiN(n) {
+      psiN = n;
+      for (let k = 1; k <= 4; k++) {
+        document.getElementById(`btn-psi${k}`).classList.toggle('active', k === n);
+      }
+      const cap = document.getElementById('caption-w12');
+      const nodes = n - 1;
+      cap.innerHTML = `目前量子數：<strong>n = ${n}</strong>（內部節點數 = ${nodes} 個，能量比例 $E_${n} = ${n * n} E_1$）— 青色曲線為隨時間振盪的波函數實部 $\\text{Re}[\\psi_${n}(x,t)]$；黃色曲線為固定不變的機率密度 $|\\psi_${n}(x)|^2$。`;
+      if (window.MathJax) MathJax.typesetPromise([cap]);
+    }
+
+    function drawW12() {
+      const { w, h } = resizeCanvas(c12);
+      ctx12.clearRect(0, 0, w, h);
+      sim12Time += 0.04 * (psiN * 0.65);
+
+      const padX = 70;
+      const boxW = w - padX * 2;
+      const midY = h * 0.56;
+      const maxAmp = h * 0.34;
+
+      // 畫位能井左右邊界牆壁
+      ctx12.strokeStyle = '#64748b';
+      ctx12.lineWidth = 3;
+      ctx12.beginPath();
+      ctx12.moveTo(padX, 24);
+      ctx12.lineTo(padX, h - 24);
+      ctx12.moveTo(padX + boxW, 24);
+      ctx12.lineTo(padX + boxW, h - 24);
+      ctx12.stroke();
+
+      // 畫基準線
+      ctx12.strokeStyle = '#1e293b';
+      ctx12.lineWidth = 1;
+      ctx12.beginPath();
+      ctx12.moveTo(padX, midY);
+      ctx12.lineTo(padX + boxW, midY);
+      ctx12.stroke();
+
+      // 畫機率密度 |ψ_n(x)|^2 (黃色填充曲線)
+      ctx12.fillStyle = 'rgba(251, 191, 36, 0.16)';
+      ctx12.strokeStyle = '#fbbf24';
+      ctx12.lineWidth = 2;
+      ctx12.beginPath();
+      ctx12.moveTo(padX, midY);
+      for (let i = 0; i <= 200; i++) {
+        const u = i / 200; // 0 to 1
+        const x = padX + u * boxW;
+        const sinVal = Math.sin(psiN * Math.PI * u);
+        const prob = sinVal * sinVal;
+        const y = midY - prob * maxAmp;
+        ctx12.lineTo(x, y);
+      }
+      ctx12.lineTo(padX + boxW, midY);
+      ctx12.closePath();
+      ctx12.fill();
+      ctx12.stroke();
+
+      // 畫波函數實部 Re[ψ_n(x,t)] = sin(nπx/L) * cos(ω_n t) (青色曲線)
+      ctx12.strokeStyle = '#38bdf8';
+      ctx12.lineWidth = 2.8;
+      ctx12.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const u = i / 200;
+        const x = padX + u * boxW;
+        const psiVal = Math.sin(psiN * Math.PI * u) * Math.cos(sim12Time);
+        const y = midY - psiVal * maxAmp;
+        if (i === 0) ctx12.moveTo(x, y);
+        else ctx12.lineTo(x, y);
+      }
+      ctx12.stroke();
+
+      // 圖例文字
+      ctx12.fillStyle = '#38bdf8';
+      ctx12.font = '13px sans-serif';
+      ctx12.fillText('— 波函數 Re[ψₙ(x,t)]', padX + 12, 26);
+      ctx12.fillStyle = '#fbbf24';
+      ctx12.fillText('— 機率密度 |ψₙ(x)|²（定態不隨時間改變）', padX + 175, 26);
+
+      requestAnimationFrame(drawW12);
+    }
+
+    // 啟動三個動畫迴圈
+    drawW10();
+    drawW11();
+    drawW12();
+  </script>
 </body>
 </html>
