@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>有趣的量子力學｜第10～13週深度講義與互動模擬</title>
+  <title>有趣的量子力學｜第10～13週深度講義、互動模擬與期末必考</title>
   <script>
     window.MathJax = {
       tex: {
@@ -34,6 +34,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
@@ -45,13 +49,13 @@
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       border-bottom: 1px solid var(--border);
-      padding: 48px 20px 36px;
+      padding: 44px 20px 34px;
       text-align: center;
     }
 
     header h1 {
       margin: 0 0 12px;
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       color: var(--accent);
       letter-spacing: 0.5px;
     }
@@ -60,7 +64,7 @@
       margin: 0 auto;
       max-width: 780px;
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
     }
 
     nav {
@@ -70,7 +74,7 @@
       background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 12px 16px;
       display: flex;
       justify-content: center;
       gap: 10px;
@@ -94,13 +98,13 @@
     }
 
     nav a.nav-exam {
-      border-color: rgba(248, 113, 113, 0.6);
+      border-color: rgba(248, 113, 113, 0.65);
       color: #fca5a5;
       font-weight: 600;
     }
 
     nav a.nav-exam:hover {
-      background: rgba(248, 113, 113, 0.15);
+      background: rgba(248, 113, 113, 0.16);
       color: #ffffff;
     }
 
@@ -204,11 +208,19 @@
     .exam-box-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px dashed rgba(248, 113, 113, 0.4);
+    }
+
+    .exam-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .exam-tag {
@@ -222,10 +234,27 @@
     }
 
     .exam-box-title {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: #fecaca;
       margin: 0;
+    }
+
+    .copy-btn {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid #f87171;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #ef4444;
+      color: #ffffff;
     }
 
     .exam-answer-template {
@@ -362,6 +391,34 @@
       color: var(--text-muted);
     }
 
+    /* 期末自我檢測卡片 */
+    .quiz-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .quiz-ans {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      color: #a7f3d0;
+      font-size: 0.94rem;
+    }
+
+    .quiz-ans.show {
+      display: block;
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -369,13 +426,22 @@
       padding-top: 20px;
       border-top: 1px solid var(--border);
     }
+
+    @media (max-width: 640px) {
+      section.week-card {
+        padding: 20px;
+      }
+      header h1 {
+        font-size: 1.7rem;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <h1>有趣的量子力學（Interesting Quantum Mechanics）</h1>
-    <p>第 10 週至第 13 週深度課程講義與互動模擬：從矩陣力學、物質波、薛丁格方程式，到複數波函數與雙狹縫實驗</p>
+    <p>第 10 週至第 13 週深度課程講義、互動模擬與期末必考指南：矩陣力學、物質波、薛丁格方程式、複數機率詮釋與雙狹縫實驗</p>
   </header>
 
   <nav>
@@ -384,6 +450,7 @@
     <a href="#week12">第 12 週：薛丁格方程式與算符</a>
     <a href="#week13">第 13 週：複數與機率詮釋</a>
     <a href="#double-slit-exam" class="nav-exam">★ 期末問答題必考：雙狹縫實驗</a>
+    <a href="#quiz-section">自我檢測</a>
   </nav>
 
   <main class="container">
@@ -555,7 +622,7 @@
         </div>
         <canvas id="canvas-w12" class="sim-canvas"></canvas>
         <div class="sim-caption" id="caption-w12">
-          目前量子數：<strong>n = 1（基態）</strong> — 青色曲線為隨時間相位振盪的波函數實部 $\text{Re}[\psi_1(x,t)]$；黃色曲線為固定不變的機率密度 $|\psi_1(x)|^2$（在中央找到電子的機率最高）。
+          目前量子數：<strong>n = 1（基態）</strong> — 青色曲線為隨時間振盪的波函數實部 $\text{Re}[\psi_1(x,t)]$；黃色曲線為固定不變的機率密度 $|\psi_1(x)|^2$（在中央找到電子的機率最高）。
         </div>
       </div>
 
@@ -636,8 +703,11 @@
       <!-- ==================== 期末問答題必考專區：雙狹縫實驗 ==================== -->
       <div id="double-slit-exam" class="exam-box">
         <div class="exam-box-header">
-          <span class="exam-tag">★ 期末問答題必考</span>
-          <h3 class="exam-box-title">電子雙狹縫實驗（Electron Double-Slit Experiment）完整定義與核心觀念</h3>
+          <div class="exam-title-group">
+            <span class="exam-tag">★ 期末問答題必考</span>
+            <h3 class="exam-box-title">電子雙狹縫實驗（Electron Double-Slit Experiment）完整定義與核心觀念</h3>
+          </div>
+          <button class="copy-btn" id="btn-copy-tpl" onclick="copyExamTemplate()">📋 一鍵複製答題模板</button>
         </div>
 
         <p><strong>【實驗定義】</strong><br />
@@ -676,11 +746,11 @@
 
         <div class="exam-answer-template">
           <strong class="tpl-head">📝 期末問答題標準答題模板（考前必背四要點）：</strong>
-          <ol style="margin-bottom: 0;">
+          <ol id="exam-tpl-list" style="margin-bottom: 0;">
             <li><strong>裝置與設計：</strong>使用單電子源每次發射一顆電子通過雙狹縫，後方螢幕記錄電子落點（排除多電子交互作用）。</li>
             <li><strong>波動性證據：</strong>單顆電子長期累積後形成明暗相間的干涉條紋，說明單一電子以波函數形式同時通過兩狹縫並自我干涉。</li>
-            <li><strong>粒子性與機率詮釋：</strong>每顆電子在螢幕上仍呈現單一亮點，其統計分布機率密度符合波恩規則 $P(x) = |\psi_1 + \psi_2|^2$（包含量子干涉項）。</li>
-            <li><strong>觀測效應與互補原理：</strong>一旦在狹縫旁觀測電子路徑，波函數塌縮為單一路徑，干涉條紋隨之消失，退化為古典機率相加 $|\psi_1|^2 + |\psi_2|^2$；證明波動性（干涉）與粒子性（確定路徑）無法同時被觀測。</li>
+            <li><strong>粒子性與機率詮釋：</strong>每顆電子在螢幕上仍呈現單一亮點，其統計分布機率密度符合波恩規則 P(x) = |ψ₁ + ψ₂|²（包含量子干涉項）。</li>
+            <li><strong>觀測效應與互補原理：</strong>一旦在狹縫旁觀測電子路徑，波函數塌縮為單一路徑，干涉條紋隨之消失，退化為古典機率相加 |ψ₁|² + |ψ₂|²；證明波動性（干涉）與粒子性（確定路徑）無法同時被觀測。</li>
           </ol>
         </div>
       </div>
@@ -708,13 +778,69 @@
       </div>
     </section>
 
+    <!-- ==================== 期末自我檢測區 ==================== -->
+    <section id="quiz-section" class="week-card">
+      <span class="week-badge">考前快速複習</span>
+      <h2>期末核心觀念自我檢測</h2>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q1. 為什麼波函數 $\psi(x)$ 不能直接當作實驗觀測值，而必須取 $|\psi(x)|^2 = \psi^*(x)\psi(x)$？</div>
+        <button class="sim-btn" onclick="toggleAns('ans1')">顯示／隱藏解析</button>
+        <div id="ans1" class="quiz-ans">
+          因為波函數 $\psi(x)$ 一般是<strong>複數</strong>（含有虛數 $i$），而實驗儀器能直接觀測到的物理量與機率密度必須是<strong>非負實數</strong>。複數乘以其共軛複數（$|z|^2 = z^*z$）後虛部會消去，成為可觀測的實數機率密度。
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q2. 電子雙狹縫實驗中，若「每次只發射一顆電子」且「不偵測路徑」，最後螢幕上會出現什麼圖樣？若「開啟路徑偵測器」又會變成什麼？</div>
+        <button class="sim-btn" onclick="toggleAns('ans2')">顯示／隱藏解析</button>
+        <div id="ans2" class="quiz-ans">
+          （1）<strong>不偵測路徑</strong>時，單顆電子以波函數同時通過雙狹縫自我干涉，累積後會出現<strong>明暗相間的干涉條紋</strong>（$|\psi_1 + \psi_2|^2$）。<br />
+          （2）<strong>開啟路徑偵測器</strong>取得路徑資訊後，干涉條紋會<strong>消失</strong>，退化為兩條單狹縫相加的<strong>古典雙峰分布</strong>（$|\psi_1|^2 + |\psi_2|^2$）。
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q3. 德布羅意物質波與圓周軌道駐波條件 $2\pi r = n\lambda$ 說明了什麼物理現象？</div>
+        <button class="sim-btn" onclick="toggleAns('ans3')">顯示／隱藏解析</button>
+        <div id="ans3" class="quiz-ans">
+          電子物質波繞行圓周軌道一圈回到起點時，相位必須頭尾順利連接才能形成穩定駐波（非整數波長會因破壞性干涉抵消）。這直接對應到軌道角動量與能階的<strong>量子化（整數 $n$）</strong>。
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q4. 為什麼位置算符 $\hat{x}$ 與動量算符 $\hat{p} = -i\hbar\frac{d}{dx}$ 作用順序不同會造成 $\hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$？</div>
+        <button class="sim-btn" onclick="toggleAns('ans4')">顯示／隱藏解析</button>
+        <div id="ans4" class="quiz-ans">
+          因為 $\hat{p}$ 包含空間微分 $\frac{d}{dx}$。先乘以 $x$ 再微分時，必須使用微積分<strong>乘法法則</strong> $\frac{d}{dx}[xf(x)] = f(x) + x\frac{df}{dx}$，比「先微分再乘以 $x$」多出 $f(x)$ 一項，因此兩者不具交換性。
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <p>《有趣的量子力學》第 10～13 週深度講義與互動模擬（含期末雙狹縫必考專區）｜Hosted on GitHub Pages</p>
+      <p>《有趣的量子力學》第 10～13 週深度講義、互動模擬與期末必考指南｜Hosted on GitHub Pages</p>
     </footer>
 
   </main>
 
   <script>
+    function toggleAns(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    function copyExamTemplate() {
+      const items = Array.from(document.querySelectorAll('#exam-tpl-list li'))
+        .map((li, idx) => `${idx + 1}. ${li.textContent.trim()}`)
+        .join('\n');
+      const text = `【電子雙狹縫實驗｜期末問答題答題模板】\n${items}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy-tpl');
+        const old = btn.textContent;
+        btn.textContent = '✅ 已複製模板';
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      });
+    }
+
     function resizeCanvas(canvas) {
       const rect = canvas.getBoundingClientRect();
       canvas.width = rect.width * window.devicePixelRatio;
@@ -1134,7 +1260,7 @@
     const cDS = document.getElementById('canvas-ds');
     const ctxDS = cDS.getContext('2d');
     let dsDetectorOn = false;
-    let dsHits = []; // 儲存 y 正規化位置 (-1 到 1)
+    let dsHits = [];
     let dsPulse = 0;
 
     function setDoubleSlitDetector(isOn) {
@@ -1158,18 +1284,15 @@
       dsHits = [];
     }
 
-    // 依照機率分布抽樣電子落點 y in [-1, 1]
     function sampleDoubleSlitY() {
       while (true) {
-        const y = (Math.random() * 2 - 1); // [-1, 1]
+        const y = (Math.random() * 2 - 1);
         const envelope = Math.exp(-2.2 * y * y);
         let prob;
         if (!dsDetectorOn) {
-          // 雙狹縫干涉分布: cos^2(k*y) * envelope
           const interference = Math.cos(14.5 * y);
           prob = envelope * interference * interference;
         } else {
-          // 無干涉古典雙峰分布: |ψ1|^2 + |ψ2|^2
           const g1 = Math.exp(-16 * Math.pow(y - 0.22, 2));
           const g2 = Math.exp(-16 * Math.pow(y + 0.22, 2));
           prob = 0.55 * (g1 + g2);
@@ -1183,7 +1306,6 @@
       ctxDS.clearRect(0, 0, w, h);
       dsPulse = (dsPulse + 0.045) % 1;
 
-      // 每幀累積數顆單電子擊中螢幕
       if (dsHits.length < 1800) {
         for (let k = 0; k < 4; k++) {
           dsHits.push(sampleDoubleSlitY());
@@ -1197,32 +1319,24 @@
       const slitGap = 36;
       const slitWidth = 12;
 
-      // 1. 畫單電子發射槍
       ctxDS.fillStyle = '#334155';
       ctxDS.fillRect(gunX - 24, midY - 12, 28, 24);
       ctxDS.fillStyle = '#38bdf8';
       ctxDS.font = 'bold 12px sans-serif';
       ctxDS.fillText('單電子源', gunX - 28, midY + 28);
 
-      // 飛向狹縫的單顆電子
       const bulletX = gunX + 6 + dsPulse * (slitX - gunX - 10);
       ctxDS.fillStyle = '#38bdf8';
       ctxDS.beginPath();
       ctxDS.arc(bulletX, midY, 4.5, 0, Math.PI * 2);
       ctxDS.fill();
 
-      // 2. 畫雙狹縫阻擋板
       ctxDS.fillStyle = '#64748b';
-      // 上段
       ctxDS.fillRect(slitX - 3, 18, 6, midY - slitGap - slitWidth / 2 - 18);
-      // 中段
       ctxDS.fillRect(slitX - 3, midY - slitGap + slitWidth / 2, 6, 2 * slitGap - slitWidth);
-      // 下段
       ctxDS.fillRect(slitX - 3, midY + slitGap + slitWidth / 2, 6, h - 18 - (midY + slitGap + slitWidth / 2));
 
-      // 3. 狹縫後方波前擴散 vs 路徑偵測器
       if (!dsDetectorOn) {
-        // 畫兩道同心圓波前疊加干涉
         ctxDS.strokeStyle = 'rgba(56, 189, 248, 0.25)';
         ctxDS.lineWidth = 1.5;
         for (let r = (dsPulse * 32); r < (screenX - slitX); r += 32) {
@@ -1235,7 +1349,6 @@
           ctxDS.stroke();
         }
       } else {
-        // 畫路徑偵測器紅光提示
         ctxDS.fillStyle = 'rgba(248, 113, 113, 0.22)';
         ctxDS.beginPath();
         ctxDS.arc(slitX + 12, midY - slitGap, 14, 0, Math.PI * 2);
@@ -1246,7 +1359,6 @@
         ctxDS.font = 'bold 12px sans-serif';
         ctxDS.fillText('👁 路徑偵測器 ON', slitX - 36, 16);
 
-        // 畫單一路徑粒子虛線
         const activeSlitY = dsPulse < 0.5 ? (midY - slitGap) : (midY + slitGap);
         ctxDS.strokeStyle = 'rgba(248, 113, 113, 0.55)';
         ctxDS.setLineDash([4, 4]);
@@ -1257,7 +1369,6 @@
         ctxDS.setLineDash([]);
       }
 
-      // 4. 畫後方偵測屏與單電子落點累積
       const screenH = h - 36;
       const screenTop = 18;
       ctxDS.fillStyle = '#0f172a';
@@ -1266,7 +1377,6 @@
       ctxDS.fillRect(screenX, screenTop, 46, screenH);
       ctxDS.strokeRect(screenX, screenTop, 46, screenH);
 
-      // 繪製每顆電子擊中螢幕的亮點
       ctxDS.fillStyle = dsDetectorOn ? 'rgba(251, 191, 36, 0.7)' : 'rgba(52, 211, 153, 0.75)';
       for (let i = 0; i < dsHits.length; i++) {
         const ny = dsHits[i];
@@ -1275,7 +1385,6 @@
         ctxDS.fillRect(px, py, 2, 2);
       }
 
-      // 5. 最右側繪製即時統計機率密度曲線 P(x)
       const histX = screenX + 58;
       const maxHistW = w - histX - 18;
       const bins = 44;
