@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>有趣的量子力學｜第10～12週深度講解與互動動畫</title>
+  <title>有趣的量子力學｜第10～13週深度講義與互動模擬</title>
   <script>
     window.MathJax = {
       tex: {
@@ -56,7 +56,7 @@
 
     header p {
       margin: 0 auto;
-      max-width: 760px;
+      max-width: 780px;
       color: var(--text-muted);
       font-size: 1.05rem;
     }
@@ -71,15 +71,15 @@
       padding: 12px 20px;
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     nav a {
       color: var(--text);
       text-decoration: none;
-      font-size: 0.95rem;
-      padding: 6px 16px;
+      font-size: 0.92rem;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -183,6 +183,26 @@
       color: var(--accent);
     }
 
+    .vs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .vs-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .vs-card h4 {
+      margin: 0 0 8px;
+      color: var(--highlight);
+      font-size: 1.05rem;
+    }
+
     /* 互動動畫區塊樣式 */
     .sim-box {
       background: #0f172a;
@@ -211,6 +231,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     button.sim-btn {
@@ -236,9 +257,14 @@
       border-color: var(--accent);
     }
 
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     canvas.sim-canvas {
       width: 100%;
-      height: 260px;
+      height: 270px;
       background: #070d19;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -264,13 +290,14 @@
 
   <header>
     <h1>有趣的量子力學（Interesting Quantum Mechanics）</h1>
-    <p>第 10 週至第 12 週深度課程講義與互動模擬：從海森堡矩陣力學、德布羅意物質波，到薛丁格波動力學與算符非交換性</p>
+    <p>第 10 週至第 13 週深度課程講義與互動模擬：從矩陣力學、物質波、薛丁格方程式，到複數波函數與機率詮釋</p>
   </header>
 
   <nav>
     <a href="#week10">第 10 週：矩陣力學與不確定性</a>
     <a href="#week11">第 11 週：德布羅意物質波與駐波</a>
     <a href="#week12">第 12 週：薛丁格方程式與算符</a>
+    <a href="#week13">第 13 週：複數、波函數與機率詮釋</a>
   </nav>
 
   <main class="container">
@@ -329,7 +356,7 @@
         </div>
         <canvas id="canvas-w10" class="sim-canvas"></canvas>
         <div class="sim-caption" id="caption-w10">
-          目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\Delta x$ 大）；但光子撞擊電子後，電子幾乎維持原方向前進（$\Delta p$ 小）。
+          目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\Delta x$ 大）；但光子能量低，撞擊後電子幾乎維持原方向前進（$\Delta p$ 小）。
         </div>
       </div>
 
@@ -373,10 +400,8 @@
       <h3>2. 駐波（Standing Wave）與波耳軌道的量子化</h3>
       <ul>
         <li><strong>駐波的物理機制：</strong>兩列振幅、波長與速率相同但行進方向相反的波疊加時，波形不會向前傳遞能量，而是在原地上下振盪，波節（振幅永遠為零的點）固定不動。</li>
-        <li><strong>一維箱中駐波：</strong>長度為 $L$ 的弦兩端固定時，必須滿足 $L = n \frac{\lambda}{2}$；若為週期性邊界則滿足 $L = n\lambda$。</li>
         <li><strong>原子圓周軌道上的駐波閉合條件：</strong>將電子波想像成沿著半徑為 $r$ 的圓周軌道前進。電子繞行一圈（周長 $2\pi r$）回到起點時，波的相位必須<strong>頭尾順利連接</strong>。若不是整數個波長，每一圈的波峰與波谷就會互相錯開並產生破壞性干涉而自我抵消；唯有滿足整數倍波長才能形成穩定存在的定態：
           <div class="formula-box">$$2\pi r = n\lambda = n\frac{h}{p} \quad \Longrightarrow \quad L_{\text{角動量}} = r p = n\frac{h}{2\pi} = n\hbar \quad (n = 1, 2, 3, \dots)$$</div>
-          德布羅意僅用「駐波頭尾相接」的幾何條件，就直接推導出了波耳當年憑空假設的角動量量子化公式！
         </li>
       </ul>
 
@@ -415,10 +440,9 @@
 
       <h3>1. 波函數 $\psi(x)$ 與定態薛丁格方程式</h3>
       <ul>
-        <li><strong>波函數的物理意義（波恩機率詮釋）：</strong>薛丁格引入複數波函數 $\psi(x,t)$ 描述電子狀態。波函數本身無法直接測量，但它的絕對值平方 $|\psi(x)|^2 = \psi^*(x)\psi(x)$ 代表在位置 $x$ 附近找到電子的<strong>機率密度（Probability Density）</strong>。</li>
-        <li><strong>定態薛丁格方程式（Time-Independent Schrödinger Equation）：</strong>當位能 $V(x)$ 不隨時間改變時，方程式寫為本徵值形式：
+        <li><strong>定態薛丁格方程式（Time-Independent Schrödinger Equation）：</strong>當位能 $V(x)$ 不隨時間改變時，方程式寫為固有值（本徵值）形式：
           <div class="formula-box">$$\hat{H}\psi(x) = E\psi(x) \quad \Longrightarrow \quad \left[-\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\right]\psi(x) = E\psi(x)$$</div>
-          其中 $\hat{H}$ 為<strong>哈密頓算符（能量算符，總能量 = 動能算符 + 位能算符）</strong>，$E$ 為該定態對應的確定能量值。
+          其中 $\hat{H}$ 為<strong>哈密頓算符（能量算符，總能量 = 動能算符 + 位能算符）</strong>，$\psi(x)$ 為固有函數（波函數），$E$ 為該定態對應的固有值（確定能量值）。
         </li>
       </ul>
 
@@ -427,7 +451,7 @@
         <li><strong>什麼是「量子化」？</strong>將古典力學中的物理量（位置 $x$、動量 $p$、能量 $E$）替換為作用在波函數上的數學<strong>算符（Operator，符號上方加帽子 $\hat{}$）</strong>的程序，即稱為量子化：
           <div class="formula-box">$$x \longrightarrow \hat{x} = x \cdot \quad , \qquad p \longrightarrow \hat{p} = -i\hbar\frac{d}{dx} \quad , \qquad E = \frac{p^2}{2m} + V(x) \longrightarrow \hat{H} = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)$$</div>
         </li>
-        <li><strong>氫原子能階的自然湧現：</strong>將庫侖靜電位能 $V(r) = -\frac{e^2}{4\pi\varepsilon_0 r}$ 代入三維薛丁格方程式，並要求波函數在無窮遠處收斂為零（物理可歸一化條件），不需要額外人為假設，數學解自然給出氫原子能階：
+        <li><strong>氫原子能階結果：</strong>將庫侖靜電位能代入薛丁格方程式並求解後，數學解自然給出氫原子能階：
           <div class="formula-box">$$E_n = -\frac{13.6\text{ eV}}{n^2} \quad (n = 1, 2, 3, \dots)$$</div>
         </li>
       </ul>
@@ -451,45 +475,106 @@
 
       <h3>3. 數學推導：為何動量是微分？為何 $\hat{x}\hat{p} \neq \hat{p}\hat{x}$？</h3>
       <ul>
-        <li><strong>步驟一：從平面波看出動量與微分的關係</strong>
-          考慮自由粒子的平面波 $\psi(x,t) = A e^{i(kx - \omega t)}$，其中波數 $k = \frac{2\pi}{\lambda}$。結合德布羅意關係 $p = \frac{h}{\lambda} = \hbar k$，對空間座標 $x$ 做一次微分：
-          <div class="formula-box">$$\frac{\partial \psi}{\partial x} = ik\psi = i\frac{p}{\hbar}\psi \quad \Longrightarrow \quad \left(-i\hbar\frac{\partial}{\partial x}\right)\psi = p\psi$$</div>
-          因此量子力學中的動量算符必須定義為 $\hat{p} = -i\hbar\frac{d}{dx}$。
-        </li>
-        <li><strong>步驟二：測試兩個算符的作用順序（讓它們作用在任意測試函數 $f(x)$ 上）</strong>
-          <ul>
-            <li><strong>情況 A（先 $\hat{p}$ 後 $\hat{x}$）：</strong>先對 $f(x)$ 微分，再乘以 $x$：
-              $$\hat{x}\hat{p}\,f(x) = x\left(-i\hbar\frac{df}{dx}\right) = -i\hbar\,x\frac{df}{dx}$$
-            </li>
-            <li><strong>情況 B（先 $\hat{x}$ 後 $\hat{p}$）：</strong>先將 $f(x)$ 乘以 $x$ 變成 $[x f(x)]$，再對整體做微分（必須使用微積分<strong>乘法法則 Product Rule</strong>）：
-              $$\hat{p}\hat{x}\,f(x) = -i\hbar\frac{d}{dx}[x f(x)] = -i\hbar\left(1 \cdot f(x) + x\frac{df}{dx}\right) = -i\hbar f(x) - i\hbar\,x\frac{df}{dx}$$
-            </li>
-          </ul>
-        </li>
-        <li><strong>步驟三：兩者相減得出基本對易關係（Canonical Commutation Relation）</strong>
-          <div class="formula-box">$$(\hat{x}\hat{p} - \hat{p}\hat{x})f(x) = \left(-i\hbar\,x\frac{df}{dx}\right) - \left(-i\hbar f(x) - i\hbar\,x\frac{df}{dx}\right) = i\hbar f(x)$$</div>
-          拿掉測試函數 $f(x)$ 後，便得到量子力學最核心的算符關係式：
-          <div class="formula-box">$$[\hat{x}, \hat{p}] \equiv \hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar \neq 0$$</div>
-          這完美證明了：薛丁格的「微分算符波動力學」與海森堡的「非交換矩陣力學」（$AB \neq BA$），在數學結構上是完全等價的兩種語言！
+        <li><strong>動量與空間微分的關係：</strong>考慮平面波 $\psi(x,t) = A e^{i(kx - \omega t)}$，結合 $p = \frac{h}{\lambda} = \hbar k$，對 $x$ 微分得 $\frac{\partial \psi}{\partial x} = ik\psi = i\frac{p}{\hbar}\psi$，因此動量算符為 $\hat{p} = -i\hbar\frac{d}{dx}$。</li>
+        <li><strong>算符非交換性的完整證明：</strong>讓算符作用在任意測試函數 $f(x)$ 上，利用微積分乘法法則 $\frac{d}{dx}[x f(x)] = f(x) + x\frac{df}{dx}$：
+          <div class="formula-box">$$(\hat{x}\hat{p} - \hat{p}\hat{x})f(x) = x\left(-i\hbar\frac{df}{dx}\right) - \left(-i\hbar\frac{d}{dx}[x f(x)]\right) = i\hbar f(x) \quad \Longrightarrow \quad \hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$$</div>
+          這證明了薛丁格的微分算符與海森堡的非交換矩陣在數學結構上完全一致。
         </li>
       </ul>
     </section>
 
+    <!-- ==================== 第 13 週（新增簡報完整講解） ==================== -->
+    <section id="week13" class="week-card">
+      <span class="week-badge">第 13 週（簡報：複數、波函數與機率詮釋）</span>
+      <h2>複數的引入、波恩機率詮釋與兩大學派的統一</h2>
+      <p>為了記述氫原子內的電子波動狀態，薛丁格借用了線性代數中<strong>「固有值（Eigenvalue）」</strong>的概念（如同矩陣 $\begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}\vec{u} = a\vec{u}$ 中的固有值 $a$，或微分算符 $\frac{d}{dx}f(x) = a f(x)$ 中的固有函數 $f(x)$）。而要讓波動方程式成立，數學上必須引入<strong>虛數與複數</strong>。</p>
+
+      <h3>1. 數的擴張史與複數 $z$、共軛複數 $z^*$</h3>
+      <ul>
+        <li><strong>人類數系演進：</strong>從日常算數的<strong>自然數</strong> $\rightarrow$ 代表負存款的<strong>負數</strong> $\rightarrow$ 表示比率的<strong>分數</strong> $\rightarrow$ 圓周率與畢氏定理出現的<strong>無理數</strong>，一路擴展到為了解決負數開根號而定義的<strong>虛數單位</strong>：
+          <div class="formula-box">$$i = \sqrt{-1} \quad (\text{即 } i^2 = -1)$$</div>
+        </li>
+        <li><strong>複數與共軛複數的幾何意義：</strong>一個複數 $z$ 由實部與虛部兩個實數構成，例如 $z = 3 + 4i$，在<strong>複平面（Complex Plane）</strong>上對應座標 $(3, 4)$。將虛部變號即得到<strong>共軛複數（Complex Conjugate）</strong> $z^* = 3 - 4i$（在複平面上與 $z$ 沿著橫軸上下鏡像對稱）。</li>
+        <li><strong>複數的絕對值平方（距離平方）：</strong>將 $z$ 與 $z^*$ 相乘，虛部會完全抵消，必然得到一個非負實數：
+          <div class="formula-box">$$|z|^2 = z^* z = (3 - 4i)(3 + 4i) = 3^2 - (4i)^2 = 3^2 + 4^2 = 25$$</div>
+        </li>
+        <li><strong>為什麼科學需要複數？</strong>核心答案是<strong>「簡化計算」</strong>。透過尤拉公式 $e^{i\theta} = \cos\theta + i\sin\theta$，複數世界的<strong>指數函數</strong>直接對應到實數世界的<strong>三角函數（波）</strong>，使波的相位旋轉與微積分運算大幅簡化。</li>
+      </ul>
+
+      <!-- 第 13 週互動動畫：複平面與共軛複數 -->
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">互動動畫模擬：複平面上的 $z$、共軛複數 $z^*$ 與可觀測實數 $|z|^2 = z^*z$</span>
+          <div class="sim-controls">
+            <label style="font-size: 0.9rem; color: #cbd5e1;">實部 Re(z): <input type="range" id="slider-re" min="-5" max="5" step="1" value="3" oninput="updateComplex()"></label>
+            <label style="font-size: 0.9rem; color: #cbd5e1;">虛部 Im(z): <input type="range" id="slider-im" min="-5" max="5" step="1" value="4" oninput="updateComplex()"></label>
+          </div>
+        </div>
+        <canvas id="canvas-w13" class="sim-canvas"></canvas>
+        <div class="sim-caption" id="caption-w13">
+          目前波函數複數值：$z = 3 + 4i$（不可直接觀測）｜共軛複數：$z^* = 3 - 4i$｜相乘結果（機率密度）：$|z|^2 = z^*z = 3^2 + 4^2 = 25$（<strong>純實數，可觀測！</strong>）
+        </div>
+      </div>
+
+      <h3>2. 能不能直接看見波函數？波恩（Born）的機率詮釋</h3>
+      <ul>
+        <li><strong>物理觀測鐵則：</strong>實驗中「能觀測到的物理量」<strong>必須是實數</strong>（我們不可能在尺或電錶上讀出 $3 + 4i$ 公分或安培）。</li>
+        <li><strong>波函數的雙重角色：</strong>
+          <table>
+            <thead>
+              <tr>
+                <th>數學形式</th>
+                <th>數值性質</th>
+                <th>物理意義與可觀測性</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>波函數 $\psi(x)$</strong></td>
+                <td><strong>複數</strong>（含虛數 $i$）</td>
+                <td>稱為<strong>機率振幅（Probability Amplitude）</strong>，描述波的相位與干涉，<strong>不能直接觀測</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>絕對值平方 $|\psi(x)|^2 = \psi^*(x)\psi(x)$</strong></td>
+                <td><strong>非負實數</strong></td>
+                <td>海森堡的老師<strong>波恩（Max Born）</strong>提出：代表在位置 $x$ 找到電子的<strong>機率密度</strong>，<strong>可以透過實驗統計觀測！</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+        <li><strong>費曼與電子雙狹縫實驗的啟示：</strong>雙狹縫實驗展現了量子世界的核心奧秘——電子以機率波 $\psi = \psi_1 + \psi_2$ 同時穿過兩條狹縫並產生干涉，最終打在偵測屏上的電子分布密度正是 $|\psi_1 + \psi_2|^2$。</li>
+      </ul>
+
+      <h3>3. 古典物理 vs. 量子物理、以及兩大學派的最終統一</h3>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h4>古典物理（決定論）</h4>
+          <p>科學的目的是預測未來現象。在古典牛頓力學中，只要初始條件完全相同，每一次實驗都能精準預測出<strong>唯一確定的運動軌跡</strong>。</p>
+        </div>
+        <div class="vs-card">
+          <h4>量子物理（機率論）</h4>
+          <p>即使準備了<strong>完全相同條件的電子</strong>，量子力學也只能提供測量結果的<strong>「機率分布」</strong>，無法預言單一顆電子下一次究竟會落在哪一點。</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-title">歷史大統一：海森堡派（矩陣） vs. 薛丁格派（波動）</span>
+        1925～1926 年間，物理學界曾爆發激烈爭論：
+        <ul>
+          <li><strong>海森堡派：</strong>認為「真相永遠只有一個——<strong>矩陣</strong>！不連續的量子躍遷才是本質。」</li>
+          <li><strong>薛丁格派：</strong>認為「真相永遠只有一個——<strong>波動</strong>！連續的波函數才是本質。」</li>
+        </ul>
+        <strong>結局：</strong>雖然兩派的出發點與計算過程看起來截然不同，但計算出的所有物理結果（如氫原子光譜）<strong>完全相同</strong>！後來薛丁格與狄拉克在數學上嚴格證明了矩陣力學與波動力學是完全等價的兩種表現形式。
+      </div>
+    </section>
+
     <footer>
-      <p>《有趣的量子力學》第 10～12 週深度講義與互動模擬｜Hosted on GitHub Pages</p>
+      <p>《有趣的量子力學》第 10～13 週深度講義與互動模擬｜Hosted on GitHub Pages</p>
     </footer>
 
   </main>
 
   <script>
-    // ==========================================
-    // 第 10 週動畫：光子觀測電子的位置與動量權衡
-    // ==========================================
-    const c10 = document.getElementById('canvas-w10');
-    const ctx10 = c10.getContext('2d');
-    let photonMode = 'long'; // 'long' or 'short'
-    let sim10Time = 0;
-
     function resizeCanvas(canvas) {
       const rect = canvas.getBoundingClientRect();
       canvas.width = rect.width * window.devicePixelRatio;
@@ -498,6 +583,14 @@
       ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
       return { w: rect.width, h: rect.height };
     }
+
+    // ==========================================
+    // 第 10 週動畫：光子觀測電子的位置與動量權衡
+    // ==========================================
+    const c10 = document.getElementById('canvas-w10');
+    const ctx10 = c10.getContext('2d');
+    let photonMode = 'long';
+    let sim10Time = 0;
 
     function setPhotonMode(mode) {
       photonMode = mode;
@@ -526,7 +619,6 @@
       const hitTime = 110;
       sim10Time = (sim10Time + 1.4) % 240;
 
-      // 畫座標軸提示
       ctx10.strokeStyle = '#1e293b';
       ctx10.lineWidth = 1;
       ctx10.beginPath();
@@ -534,7 +626,6 @@
       ctx10.lineTo(w - 20, centerY);
       ctx10.stroke();
 
-      // 電子位置計算
       let ex, ey;
       if (sim10Time < hitTime) {
         ex = centerX - (hitTime - sim10Time) * 1.1;
@@ -543,14 +634,13 @@
         const dt = sim10Time - hitTime;
         if (photonMode === 'long') {
           ex = centerX + dt * 1.15;
-          ey = centerY - dt * 0.12; // 輕微偏折
+          ey = centerY - dt * 0.12;
         } else {
           ex = centerX + dt * 1.7;
-          ey = centerY - dt * 0.95; // 劇烈撞飛
+          ey = centerY - dt * 0.95;
         }
       }
 
-      // 畫入射光子波包（從下方往上射向 centerX, centerY）
       if (sim10Time <= hitTime + 15) {
         const py = h - (sim10Time / hitTime) * (h - centerY);
         const waveLen = photonMode === 'long' ? 28 : 9;
@@ -566,7 +656,6 @@
         ctx10.stroke();
       }
 
-      // 撞擊瞬間顯示位置不確定範圍 Δx
       if (sim10Time >= hitTime - 5) {
         const blurRadius = photonMode === 'long' ? 58 : 16;
         ctx10.strokeStyle = photonMode === 'long' ? 'rgba(248, 113, 113, 0.7)' : 'rgba(56, 189, 248, 0.85)';
@@ -582,7 +671,6 @@
         ctx10.fillText(photonMode === 'long' ? '位置範圍 Δx 很大（模糊）' : '位置範圍 Δx 很小（精準）', centerX - 65, centerY + blurRadius + 18);
       }
 
-      // 畫原本預期虛線軌跡 vs 實際散射軌跡
       if (sim10Time >= hitTime) {
         ctx10.strokeStyle = 'rgba(148, 163, 184, 0.35)';
         ctx10.setLineDash([4, 4]);
@@ -597,7 +685,6 @@
         ctx10.fillText(photonMode === 'long' ? '動量變化 Δp 很小' : '動量劇烈改變 Δp 很大！', ex + 12, ey - 10);
       }
 
-      // 畫電子本體
       ctx10.fillStyle = '#38bdf8';
       ctx10.beginPath();
       ctx10.arc(ex, ey, 8, 0, Math.PI * 2);
@@ -641,7 +728,6 @@
       const amp = 16 * Math.cos(sim11Phase);
       const isInteger = Number.isInteger(waveN);
 
-      // 畫原子核
       ctx11.fillStyle = '#fbbf24';
       ctx11.beginPath();
       ctx11.arc(cx, cy, 10, 0, Math.PI * 2);
@@ -650,7 +736,6 @@
       ctx11.font = '12px sans-serif';
       ctx11.fillText('原子核', cx - 18, cy + 25);
 
-      // 畫基準圓周虛線
       ctx11.strokeStyle = 'rgba(148, 163, 184, 0.28)';
       ctx11.setLineDash([4, 4]);
       ctx11.beginPath();
@@ -658,7 +743,6 @@
       ctx11.stroke();
       ctx11.setLineDash([]);
 
-      // 畫電子物質波
       ctx11.strokeStyle = isInteger ? '#34d399' : '#f87171';
       ctx11.lineWidth = 3;
       ctx11.beginPath();
@@ -673,7 +757,6 @@
       }
       ctx11.stroke();
 
-      // 標示起點與終點銜接處 (theta = 0 與 theta = 2pi)
       const startX = cx + baseR;
       const startY = cy;
       const endR = baseR + amp * Math.sin(waveN * Math.PI * 2);
@@ -730,7 +813,6 @@
       const midY = h * 0.56;
       const maxAmp = h * 0.34;
 
-      // 畫位能井左右邊界牆壁
       ctx12.strokeStyle = '#64748b';
       ctx12.lineWidth = 3;
       ctx12.beginPath();
@@ -740,7 +822,6 @@
       ctx12.lineTo(padX + boxW, h - 24);
       ctx12.stroke();
 
-      // 畫基準線
       ctx12.strokeStyle = '#1e293b';
       ctx12.lineWidth = 1;
       ctx12.beginPath();
@@ -748,14 +829,13 @@
       ctx12.lineTo(padX + boxW, midY);
       ctx12.stroke();
 
-      // 畫機率密度 |ψ_n(x)|^2 (黃色填充曲線)
       ctx12.fillStyle = 'rgba(251, 191, 36, 0.16)';
       ctx12.strokeStyle = '#fbbf24';
       ctx12.lineWidth = 2;
       ctx12.beginPath();
       ctx12.moveTo(padX, midY);
       for (let i = 0; i <= 200; i++) {
-        const u = i / 200; // 0 to 1
+        const u = i / 200;
         const x = padX + u * boxW;
         const sinVal = Math.sin(psiN * Math.PI * u);
         const prob = sinVal * sinVal;
@@ -767,7 +847,6 @@
       ctx12.fill();
       ctx12.stroke();
 
-      // 畫波函數實部 Re[ψ_n(x,t)] = sin(nπx/L) * cos(ω_n t) (青色曲線)
       ctx12.strokeStyle = '#38bdf8';
       ctx12.lineWidth = 2.8;
       ctx12.beginPath();
@@ -781,7 +860,6 @@
       }
       ctx12.stroke();
 
-      // 圖例文字
       ctx12.fillStyle = '#38bdf8';
       ctx12.font = '13px sans-serif';
       ctx12.fillText('— 波函數 Re[ψₙ(x,t)]', padX + 12, 26);
@@ -791,10 +869,134 @@
       requestAnimationFrame(drawW12);
     }
 
-    // 啟動三個動畫迴圈
+    // ==========================================
+    // 第 13 週動畫：複平面上的 z、共軛複數 z* 與 |z|² = z*z
+    // ==========================================
+    const c13 = document.getElementById('canvas-w13');
+    const ctx13 = c13.getContext('2d');
+    let reVal = 3;
+    let imVal = 4;
+
+    function updateComplex() {
+      reVal = parseInt(document.getElementById('slider-re').value, 10);
+      imVal = parseInt(document.getElementById('slider-im').value, 10);
+      const magSq = reVal * reVal + imVal * imVal;
+      const signZ = imVal >= 0 ? `+ ${imVal}i` : `- ${Math.abs(imVal)}i`;
+      const signConj = -imVal >= 0 ? `+ ${Math.abs(imVal)}i` : `- ${Math.abs(imVal)}i`;
+
+      const cap = document.getElementById('caption-w13');
+      cap.innerHTML = `目前波函數複數值：$z = ${reVal} ${signZ}$（不可直接觀測）｜共軛複數：$z^* = ${reVal} ${signConj}$｜相乘結果（機率密度）：$|z|^2 = z^*z = (${reVal})^2 + (${imVal})^2 = ${magSq}$（<strong>純實數，可觀測！</strong>）`;
+      if (window.MathJax) MathJax.typesetPromise([cap]);
+    }
+
+    function drawW13() {
+      const { w, h } = resizeCanvas(c13);
+      ctx13.clearRect(0, 0, w, h);
+
+      const cx = w * 0.36;
+      const cy = h * 0.52;
+      const scale = 20;
+
+      // 畫座標網格與軸線
+      ctx13.strokeStyle = '#1e293b';
+      ctx13.lineWidth = 1;
+      for (let k = -5; k <= 5; k++) {
+        ctx13.beginPath();
+        ctx13.moveTo(cx + k * scale, cy - 5 * scale);
+        ctx13.lineTo(cx + k * scale, cy + 5 * scale);
+        ctx13.stroke();
+
+        ctx13.beginPath();
+        ctx13.moveTo(cx - 5 * scale, cy + k * scale);
+        ctx13.lineTo(cx + 5 * scale, cy + k * scale);
+        ctx13.stroke();
+      }
+
+      ctx13.strokeStyle = '#64748b';
+      ctx13.lineWidth = 1.5;
+      ctx13.beginPath();
+      ctx13.moveTo(cx - 5.5 * scale, cy);
+      ctx13.lineTo(cx + 5.5 * scale, cy);
+      ctx13.moveTo(cx, cy - 5.5 * scale);
+      ctx13.lineTo(cx, cy + 5.5 * scale);
+      ctx13.stroke();
+
+      ctx13.fillStyle = '#94a3b8';
+      ctx13.font = '12px sans-serif';
+      ctx13.fillText('實軸 Re', cx + 5.7 * scale, cy + 4);
+      ctx13.fillText('虛軸 Im', cx - 22, cy - 5.7 * scale);
+
+      const zx = cx + reVal * scale;
+      const zy = cy - imVal * scale;
+      const conjY = cy + imVal * scale;
+
+      // 畫鏡像對稱虛線
+      ctx13.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx13.setLineDash([4, 4]);
+      ctx13.beginPath();
+      ctx13.moveTo(zx, zy);
+      ctx13.lineTo(zx, conjY);
+      ctx13.stroke();
+      ctx13.setLineDash([]);
+
+      // 畫 z 向量 (青色)
+      ctx13.strokeStyle = '#38bdf8';
+      ctx13.lineWidth = 2.5;
+      ctx13.beginPath();
+      ctx13.moveTo(cx, cy);
+      ctx13.lineTo(zx, zy);
+      ctx13.stroke();
+      ctx13.fillStyle = '#38bdf8';
+      ctx13.beginPath();
+      ctx13.arc(zx, zy, 6, 0, Math.PI * 2);
+      ctx13.fill();
+      ctx13.font = 'bold 13px sans-serif';
+      ctx13.fillText(`z = ${reVal}${imVal >= 0 ? '+' : ''}${imVal}i`, zx + 10, zy - 6);
+
+      // 畫 z* 共軛向量 (粉紅色)
+      ctx13.strokeStyle = '#f472b6';
+      ctx13.lineWidth = 2;
+      ctx13.beginPath();
+      ctx13.moveTo(cx, cy);
+      ctx13.lineTo(zx, conjY);
+      ctx13.stroke();
+      ctx13.fillStyle = '#f472b6';
+      ctx13.beginPath();
+      ctx13.arc(zx, conjY, 6, 0, Math.PI * 2);
+      ctx13.fill();
+      ctx13.fillText(`z* = ${reVal}${-imVal >= 0 ? '+' : ''}${-imVal}i`, zx + 10, conjY + 14);
+
+      // 右側顯示 |z|² = z*z 的實數長度條視覺化
+      const barX = w * 0.66;
+      const magSq = reVal * reVal + imVal * imVal;
+      const maxBarW = w * 0.28;
+      const barW = (magSq / 50) * maxBarW;
+
+      ctx13.fillStyle = '#e2e8f0';
+      ctx13.font = 'bold 14px sans-serif';
+      ctx13.fillText('可觀測的實數機率密度 |z|² = z*z', barX, h * 0.34);
+
+      ctx13.fillStyle = '#1e293b';
+      ctx13.fillRect(barX, h * 0.42, maxBarW, 28);
+
+      ctx13.fillStyle = '#34d399';
+      ctx13.fillRect(barX, h * 0.42, barW, 28);
+
+      ctx13.fillStyle = '#fbbf24';
+      ctx13.font = 'bold 16px sans-serif';
+      ctx13.fillText(`|z|² = ${reVal}² + ${imVal}² = ${magSq}（純實數）`, barX, h * 0.66);
+
+      ctx13.fillStyle = '#94a3b8';
+      ctx13.font = '12px sans-serif';
+      ctx13.fillText('無論虛部正負，z*z 永遠消去 i 成為正實數', barX, h * 0.78);
+
+      requestAnimationFrame(drawW13);
+    }
+
     drawW10();
     drawW11();
     drawW12();
+    drawW13();
   </script>
 </body>
 </html>
