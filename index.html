@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>有趣的量子力學｜第10～13週深度講義、互動模擬與期末必考</title>
+  <title>有趣的量子力學｜第10～14週完整講義、互動模擬與期末必考</title>
   <script>
     window.MathJax = {
       tex: {
@@ -62,7 +62,7 @@
 
     header p {
       margin: 0 auto;
-      max-width: 780px;
+      max-width: 820px;
       color: var(--text-muted);
       font-size: 1.03rem;
     }
@@ -196,7 +196,6 @@
       display: block;
     }
 
-    /* 期末必考專區樣式 */
     .exam-box {
       background: var(--exam-bg);
       border: 1.5px solid var(--exam-border);
@@ -310,7 +309,6 @@
       font-size: 1.05rem;
     }
 
-    /* 互動動畫區塊樣式 */
     .sim-box {
       background: #0f172a;
       border: 1px solid #38bdf844;
@@ -385,13 +383,6 @@
       display: block;
     }
 
-    .sim-caption {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* 期末自我檢測卡片 */
     .quiz-item {
       background: #0f172a;
       border: 1px solid var(--border);
@@ -441,15 +432,16 @@
 
   <header>
     <h1>有趣的量子力學（Interesting Quantum Mechanics）</h1>
-    <p>第 10 週至第 13 週深度課程講義、互動模擬與期末必考指南：矩陣力學、物質波、薛丁格方程式、複數機率詮釋與雙狹縫實驗</p>
+    <p>第 10 至第 14 週完整講義、互動模擬與期末必考指南：矩陣力學、物質波、薛丁格方程式、複數機率詮釋、雙狹縫實驗、薛丁格的貓與電子雲</p>
   </header>
 
   <nav>
-    <a href="#week10">第 10 週：矩陣力學與不確定性</a>
-    <a href="#week11">第 11 週：德布羅意物質波與駐波</a>
-    <a href="#week12">第 12 週：薛丁格方程式與算符</a>
-    <a href="#week13">第 13 週：複數與機率詮釋</a>
-    <a href="#double-slit-exam" class="nav-exam">★ 期末問答題必考：雙狹縫實驗</a>
+    <a href="#week10">第 10 週：矩陣力學</a>
+    <a href="#week11">第 11 週：物質波與駐波</a>
+    <a href="#week12">第 12 週：薛丁格與算符</a>
+    <a href="#week13">第 13 週：複數與機率</a>
+    <a href="#week14">第 14 週：貓與電子雲</a>
+    <a href="#double-slit-exam" class="nav-exam">★ 期末必考：雙狹縫</a>
     <a href="#quiz-section">自我檢測</a>
   </nav>
 
@@ -471,7 +463,6 @@
       </ul>
 
       <h3>2. 伽瑪射線顯微鏡思想實驗：用光觀測電子的兩難</h3>
-      <p>我們要「看見」一顆電子，必須發射光子去撞擊它並接收散射光。光的波長 $\lambda$ 決定了空間解析度，而光子的動量 $p_{\text{photon}} = \frac{h}{\lambda}$ 則決定了撞擊力道：</p>
       <table>
         <thead>
           <tr>
@@ -497,7 +488,6 @@
         </tbody>
       </table>
 
-      <!-- 第 10 週互動動畫 -->
       <div class="sim-box">
         <div class="sim-header">
           <span class="sim-title">互動動畫模擬：光子觀測電子的位置與動量權衡</span>
@@ -512,12 +502,6 @@
           目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\Delta x$ 大）；但光子能量低，撞擊後電子幾乎維持原方向前進（$\Delta p$ 小）。
         </div>
       </div>
-
-      <h3>3. 矩陣力學的歷史成就與計算瓶頸</h3>
-      <ul>
-        <li><strong>重要突破：</strong>不僅重現了氫原子能階，更成功計算出波耳舊量子論無法預測的<strong>光譜線躍遷強度（亮暗程度）</strong>，並引導海森堡於 1927 年提出<strong>不確定性原理（$\Delta x \Delta p \ge \frac{\hbar}{2}$）</strong>。</li>
-        <li><strong>實際困難：</strong>當時多數物理學家對矩陣代數十分陌生，且面對多電子原子或連續系統時，無窮維矩陣的運算極為繁瑣。</li>
-      </ul>
 
       <div class="callout">
         <span class="callout-title">深度觀念釐清：區分三種不同層次的「不確定性」</span>
@@ -534,31 +518,22 @@
     <section id="week11" class="week-card">
       <span class="week-badge">第 11 週（第11週.mp4）</span>
       <h2>德布羅意與物質波、駐波量子化條件</h2>
-      <p>1924 年，法國物理學家德布羅意（Louis de Broglie）在博士論文中提出大膽的對稱性假說：既然「光波」在光電效應與康普頓散射中表現出粒子性（光子），那麼原本被視為純粹粒子的<strong>電子與所有物質</strong>，也應該具有波動性——稱為<strong>物質波（Matter Wave）</strong>。</p>
+      <p>1924 年，德布羅意（Louis de Broglie）提出：既然光具有波粒二象性，那麼原本被視為粒子的<strong>電子與所有物質</strong>，也應該具有波動性——稱為<strong>物質波（Matter Wave）</strong>。</p>
 
-      <h3>1. 德布羅意波長公式與巨觀／微觀尺度對比</h3>
+      <h3>1. 德布羅意波長公式與尺度對比</h3>
       <div class="formula-box">$$\lambda = \frac{h}{p} = \frac{h}{mv}$$</div>
       <ul>
-        <li>其中 $\lambda$ 為物質波波長、$h \approx 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ 為普朗克常數、$p = mv$ 為粒子動量。</li>
-        <li><strong>為什麼日常生活中感受不到人的波動性？</strong>以質量 $m = 66\text{ kg}$ 的人、用 $v = 1\text{ m/s}$ 步行計算：
-          <div class="formula-box">$$\lambda = \frac{6.626 \times 10^{-34}}{66 \times 1} \approx 1.0 \times 10^{-35}\text{ m}$$</div>
-          這個波長比原子核（$10^{-15}\text{ m}$）還要小 20 個數量級，世界上沒有任何狹縫能讓它產生繞射，因此巨觀物體表現得像純粹的牛頓粒子。
-        </li>
-        <li><strong>微觀電子為何展現明顯波動性？</strong>當一顆質量 $m_e \approx 9.11 \times 10^{-31}\text{ kg}$ 的電子經過 $V = 100\text{ V}$ 電壓加速後，動能 $K = eV$，算出的波長為：
-          <div class="formula-box">$$\lambda = \frac{h}{\sqrt{2 m_e e V}} \approx 0.12\text{ nm} \ (1.2\text{ \AA})$$</div>
-          這恰好與晶體中原子排列的間距（約 $0.1\sim 0.3\text{ nm}$）以及 X 光波長同一尺度，因此電子束射向晶體時會產生清晰的繞射環（戴維森-革末實驗證實）。
-        </li>
+        <li><strong>巨觀物體（如 $66\text{ kg}$ 的人以 $1\text{ m/s}$ 行走）：</strong>波長約 $1.0 \times 10^{-35}\text{ m}$，極小到在實驗上完全無法觀測到繞射現象。</li>
+        <li><strong>微觀電子（如 $100\text{ V}$ 加速電子）：</strong>波長約 $0.12\text{ nm}$（$1.2\text{ \AA}$），與晶體原子間距及 X 光波長相當，可產生明顯的電子繞射。</li>
       </ul>
 
-      <h3>2. 駐波（Standing Wave）與波耳軌道的量子化</h3>
+      <h3>2. 圓周軌道上的駐波閉合條件</h3>
       <ul>
-        <li><strong>駐波的物理機制：</strong>兩列振幅、波長與速率相同但行進方向相反的波疊加時，波形不會向前傳遞能量，而是在原地上下振盪，波節（振幅永遠為零的點）固定不動。</li>
-        <li><strong>原子圓周軌道上的駐波閉合條件：</strong>將電子波想像成沿著半徑為 $r$ 的圓周軌道前進。電子繞行一圈（周長 $2\pi r$）回到起點時，波的相位必須<strong>頭尾順利連接</strong>。若不是整數個波長，每一圈的波峰與波谷就會互相錯開並產生破壞性干涉而自我抵消；唯有滿足整數倍波長才能形成穩定存在的定態：
-          <div class="formula-box">$$2\pi r = n\lambda = n\frac{h}{p} \quad \Longrightarrow \quad L_{\text{角動量}} = r p = n\frac{h}{2\pi} = n\hbar \quad (n = 1, 2, 3, \dots)$$</div>
+        <li>電子物質波沿半徑 $r$ 的圓周軌道繞行一圈（周長 $2\pi r$）回到起點時，相位必須頭尾順利連接才能形成穩定駐波；否則會因破壞性干涉抵消：
+          <div class="formula-box">$$2\pi r = n\lambda = n\frac{h}{p} \quad \Longrightarrow \quad L_{\text{角動量}} = r p = n\hbar \quad (n = 1, 2, 3, \dots)$$</div>
         </li>
       </ul>
 
-      <!-- 第 11 週互動動畫 -->
       <div class="sim-box">
         <div class="sim-header">
           <span class="sim-title">互動動畫模擬：圓周軌道上的電子駐波（相長 vs. 破壞性干涉）</span>
@@ -577,11 +552,7 @@
 
       <div class="callout">
         <span class="callout-title">常見迷思破解：單一電子就是波，不需要「一群電子」</span>
-        <ul>
-          <li><strong>迷思 1（群體波誤解）：</strong>以為物質波像海浪一樣，需要無數顆電子聚在一起互相推擠才能形成波動。</li>
-          <li><strong>迷思 2（蛇行軌跡誤解）：</strong>以為單一電子是像小蛇一樣「沿著波浪曲線軌跡爬行」。</li>
-          <li><strong>正確物理圖像：</strong>即使實驗室一次只發射<strong>一顆電子</strong>通過雙狹縫，累積足夠多顆單一電子後，螢幕上依然會出現明暗相間的干涉條紋。<strong>每一顆單獨的電子本身就同時具備粒子性與波動性。</strong></li>
-        </ul>
+        物質波不是「很多顆電子聚在一起推擠形成的波」，也不是「單一電子像小蛇沿波浪軌跡爬行」；<strong>單一一個電子本身就同時具有粒子性與波動性</strong>。
       </div>
     </section>
 
@@ -589,27 +560,14 @@
     <section id="week12" class="week-card">
       <span class="week-badge">第 12 週（第12週.mp4）</span>
       <h2>薛丁格方程式、能階與算符非交換性</h2>
-      <p>1926 年，奧地利物理學家薛丁格（Erwin Schrödinger）受到德布羅意物質波的啟發，思考：「既然電子是波，那麼描述這個波隨時間與空間演化的波動方程式是什麼？」由此創立了<strong>波動力學（Wave Mechanics）</strong>。</p>
+      <p>1926 年，薛丁格（Erwin Schrödinger）建立<strong>波動力學（Wave Mechanics）</strong>，以波函數 $\psi(x)$ 描述電子波動性，並透過算符重新詮釋了量子化與非交換性。</p>
 
-      <h3>1. 波函數 $\psi(x)$ 與定態薛丁格方程式</h3>
+      <h3>1. 定態薛丁格方程式與氫原子能階</h3>
+      <div class="formula-box">$$\hat{H}\psi(x) = E\psi(x) \quad \Longrightarrow \quad E_n = -\frac{13.6\text{ eV}}{n^2} \quad (n = 1, 2, 3, \dots)$$</div>
       <ul>
-        <li><strong>定態薛丁格方程式（Time-Independent Schrödinger Equation）：</strong>當位能 $V(x)$ 不隨時間改變時，方程式寫為固有值（本徵值）形式：
-          <div class="formula-box">$$\hat{H}\psi(x) = E\psi(x) \quad \Longrightarrow \quad \left[-\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\right]\psi(x) = E\psi(x)$$</div>
-          其中 $\hat{H}$ 為<strong>哈密頓算符（能量算符，總能量 = 動能算符 + 位能算符）</strong>，$\psi(x)$ 為固有函數（波函數），$E$ 為該定態對應的固有值（確定能量值）。
-        </li>
+        <li>將古典物理量轉化為作用在波函數上的算符（如 $\hat{p} = -i\hbar\frac{d}{dx}$、能量算符 $\hat{H}$）稱為<strong>量子化</strong>。</li>
       </ul>
 
-      <h3>2. 量子化（Quantization）與氫原子能階</h3>
-      <ul>
-        <li><strong>什麼是「量子化」？</strong>將古典力學中的物理量（位置 $x$、動量 $p$、能量 $E$）替換為作用在波函數上的數學<strong>算符（Operator，符號上方加帽子 $\hat{}$）</strong>的程序，即稱為量子化：
-          <div class="formula-box">$$x \longrightarrow \hat{x} = x \cdot \quad , \qquad p \longrightarrow \hat{p} = -i\hbar\frac{d}{dx} \quad , \qquad E = \frac{p^2}{2m} + V(x) \longrightarrow \hat{H} = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)$$</div>
-        </li>
-        <li><strong>氫原子能階結果：</strong>將庫侖靜電位能代入薛丁格方程式並求解後，數學解自然給出氫原子能階：
-          <div class="formula-box">$$E_n = -\frac{13.6\text{ eV}}{n^2} \quad (n = 1, 2, 3, \dots)$$</div>
-        </li>
-      </ul>
-
-      <!-- 第 12 週互動動畫 -->
       <div class="sim-box">
         <div class="sim-header">
           <span class="sim-title">互動動畫模擬：束縛態波函數 $\psi_n(x)$ 與機率密度 $|\psi_n(x)|^2$</span>
@@ -626,12 +584,10 @@
         </div>
       </div>
 
-      <h3>3. 數學推導：為何動量是微分？為何 $\hat{x}\hat{p} \neq \hat{p}\hat{x}$？</h3>
+      <h3>2. 為何 $\hat{x}\hat{p} \neq \hat{p}\hat{x}$？</h3>
       <ul>
-        <li><strong>動量與空間微分的關係：</strong>考慮平面波 $\psi(x,t) = A e^{i(kx - \omega t)}$，結合 $p = \frac{h}{\lambda} = \hbar k$，對 $x$ 微分得 $\frac{\partial \psi}{\partial x} = ik\psi = i\frac{p}{\hbar}\psi$，因此動量算符為 $\hat{p} = -i\hbar\frac{d}{dx}$。</li>
-        <li><strong>算符非交換性的完整證明：</strong>讓算符作用在任意測試函數 $f(x)$ 上，利用微積分乘法法則 $\frac{d}{dx}[x f(x)] = f(x) + x\frac{df}{dx}$：
-          <div class="formula-box">$$(\hat{x}\hat{p} - \hat{p}\hat{x})f(x) = x\left(-i\hbar\frac{df}{dx}\right) - \left(-i\hbar\frac{d}{dx}[x f(x)]\right) = i\hbar f(x) \quad \Longrightarrow \quad \hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$$</div>
-          這證明了薛丁格的微分算符與海森堡的非交換矩陣在數學結構上完全一致。
+        <li>由平面波 $\psi(x,t) \propto e^{i(kx - \omega t)}$ 與 $p = \hbar k$ 看出動量對應微分 $\frac{d}{dx}$。作用在測試函數 $f(x)$ 上時，先 $\hat{x}$ 再 $\hat{p}$ 需用乘法法則 $\frac{d}{dx}[xf(x)] = f(x) + x\frac{df}{dx}$，兩者相減得到基本對易關係：
+          <div class="formula-box">$$\hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$$</div>
         </li>
       </ul>
     </section>
@@ -643,21 +599,14 @@
         <span class="exam-badge">★ 含期末問答題必考重點</span>
       </div>
       <h2>複數的引入、波恩機率詮釋與電子雙狹縫實驗</h2>
-      <p>為了記述氫原子內的電子波動狀態，薛丁格借用了線性代數中<strong>「固有值（Eigenvalue）」</strong>的概念（如同矩陣 $\begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}\vec{u} = a\vec{u}$ 中的固有值 $a$，或微分算符 $\frac{d}{dx}f(x) = a f(x)$ 中的固有函數 $f(x)$）。而要讓波動方程式成立，數學上必須引入<strong>虛數與複數</strong>。</p>
+      <p>薛丁格借用線性代數中<strong>固有值（Eigenvalue）</strong>的概念記述原子狀態，並引入虛數 $i = \sqrt{-1}$ 與複數工具簡化波動計算。</p>
 
-      <h3>1. 數的擴張史與複數 $z$、共軛複數 $z^*$</h3>
+      <h3>1. 複數 $z$、共軛複數 $z^*$ 與可觀測實數 $|z|^2 = z^*z$</h3>
+      <div class="formula-box">$$z = 3 + 4i \quad , \qquad z^* = 3 - 4i \quad \Longrightarrow \quad |z|^2 = z^* z = 3^2 + 4^2 = 25$$</div>
       <ul>
-        <li><strong>人類數系演進：</strong>從日常算數的<strong>自然數</strong> $\rightarrow$ 代表負存款的<strong>負數</strong> $\rightarrow$ 表示比率的<strong>分數</strong> $\rightarrow$ 圓周率與畢氏定理出現的<strong>無理數</strong>，一路擴展到為了解決負數開根號而定義的<strong>虛數單位</strong>：
-          <div class="formula-box">$$i = \sqrt{-1} \quad (\text{即 } i^2 = -1)$$</div>
-        </li>
-        <li><strong>複數與共軛複數的幾何意義：</strong>一個複數 $z$ 由實部與虛部兩個實數構成，例如 $z = 3 + 4i$，在<strong>複平面（Complex Plane）</strong>上對應座標 $(3, 4)$。將虛部變號即得到<strong>共軛複數（Complex Conjugate）</strong> $z^* = 3 - 4i$（在複平面上與 $z$ 沿著橫軸上下鏡像對稱）。</li>
-        <li><strong>複數的絕對值平方（距離平方）：</strong>將 $z$ 與 $z^*$ 相乘，虛部會完全抵消，必然得到一個非負實數：
-          <div class="formula-box">$$|z|^2 = z^* z = (3 - 4i)(3 + 4i) = 3^2 - (4i)^2 = 3^2 + 4^2 = 25$$</div>
-        </li>
-        <li><strong>為什麼科學需要複數？</strong>核心答案是<strong>「簡化計算」</strong>。透過尤拉公式 $e^{i\theta} = \cos\theta + i\sin\theta$，複數世界的<strong>指數函數</strong>直接對應到實數世界的<strong>三角函數（波）</strong>，使波的相位旋轉與微積分運算大幅簡化。</li>
+        <li><strong>波恩（Max Born）機率詮釋：</strong>波函數 $\psi(x)$ 為複數「機率振幅」，<strong>不能直接觀測</strong>；其絕對值平方 $|\psi(x)|^2 = \psi^*(x)\psi(x)$ 為非負實數「機率密度」，<strong>可以觀測</strong>。</li>
       </ul>
 
-      <!-- 第 13 週互動動畫：複平面與共軛複數 -->
       <div class="sim-box">
         <div class="sim-header">
           <span class="sim-title">互動動畫模擬：複平面上的 $z$、共軛複數 $z^*$ 與可觀測實數 $|z|^2 = z^*z$</span>
@@ -672,35 +621,7 @@
         </div>
       </div>
 
-      <h3>2. 能不能直接看見波函數？波恩（Born）的機率詮釋</h3>
-      <ul>
-        <li><strong>物理觀測鐵則：</strong>實驗中「能觀測到的物理量」<strong>必須是實數</strong>（我們不可能在尺或電錶上讀出 $3 + 4i$ 公分或安培）。</li>
-        <li><strong>波函數的雙重角色：</strong>
-          <table>
-            <thead>
-              <tr>
-                <th>數學形式</th>
-                <th>數值性質</th>
-                <th>物理意義與可觀測性</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>波函數 $\psi(x)$</strong></td>
-                <td><strong>複數</strong>（含虛數 $i$）</td>
-                <td>稱為<strong>機率振幅（Probability Amplitude）</strong>，描述波的相位與干涉，<strong>不能直接觀測</strong>。</td>
-              </tr>
-              <tr>
-                <td><strong>絕對值平方 $|\psi(x)|^2 = \psi^*(x)\psi(x)$</strong></td>
-                <td><strong>非負實數</strong></td>
-                <td>海森堡的老師<strong>波恩（Max Born）</strong>提出：代表在位置 $x$ 找到電子的<strong>機率密度</strong>，<strong>可以透過實驗統計觀測！</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </li>
-      </ul>
-
-      <!-- ==================== 期末問答題必考專區：雙狹縫實驗 ==================== -->
+      <!-- 期末問答題必考專區：雙狹縫實驗 -->
       <div id="double-slit-exam" class="exam-box">
         <div class="exam-box-header">
           <div class="exam-title-group">
@@ -711,24 +632,16 @@
         </div>
 
         <p><strong>【實驗定義】</strong><br />
-        電子雙狹縫實驗是驗證微觀粒子具有<strong>波粒二象性（Wave-Particle Duality）</strong>與<strong>機率波干涉</strong>的經典核心實驗（費曼曾稱其包含了量子力學最核心的神秘）。實驗裝置由<strong>單電子發射源</strong>（每次僅發射一顆電子，排除電子間相互碰撞）、<strong>雙狹縫屏障</strong>（狹縫 1 與狹縫 2）以及<strong>後方偵測屏</strong>（記錄每顆電子的撞擊位置）所組成。</p>
+        電子雙狹縫實驗是驗證微觀粒子具有<strong>波粒二象性</strong>與<strong>機率波干涉</strong>的核心實驗。裝置包含<strong>單電子發射源</strong>（每次僅發射一顆電子）、<strong>雙狹縫屏障</strong>與<strong>後方偵測屏</strong>。</p>
 
-        <p><strong>【三大實驗現象與量子物理意義】</strong></p>
         <ol>
-          <li><strong>單顆發射仍累積出干涉條紋（波動性／自我干涉）：</strong>
-            即使每次只發射<strong>一顆電子</strong>，當成千上萬顆電子陸續通過雙狹縫後，後方螢幕上依然會出現明暗相間的<strong>干涉條紋</strong>。這證明干涉並非「一群電子互相推擠」，而是<strong>單一顆電子本身就以波函數的形式同時通過兩條狹縫（$\psi = \psi_1 + \psi_2$）並與自己發生干涉</strong>。
+          <li><strong>單顆發射仍累積出干涉條紋：</strong>每次只發射一顆電子，累積大量落點後仍出現明暗干涉條紋，說明單一電子以波函數同時通過兩狹縫並自我干涉。</li>
+          <li><strong>局部亮點與波恩機率規則：</strong>每顆電子擊中螢幕仍為單一亮點，統計機率密度為：
+            <div class="formula-box">$$P(x) = |\psi_1(x) + \psi_2(x)|^2 = |\psi_1(x)|^2 + |\psi_2(x)|^2 + 2\text{Re}[\psi_1^*(x)\psi_2(x)]$$</div>
           </li>
-          <li><strong>螢幕上的局部亮點與波恩機率規則（粒子性／機率詮釋）：</strong>
-            每一顆電子擊中偵測屏時，仍只在螢幕上留下<strong>一個局部小亮點</strong>（展現粒子性）。大量電子的落點統計分布密度正比於機率振幅總和的絕對值平方：
-            <div class="formula-box">$$P(x) = |\psi_1(x) + \psi_2(x)|^2 = |\psi_1(x)|^2 + |\psi_2(x)|^2 + \underbrace{2\text{Re}[\psi_1^*(x)\psi_2(x)]}_{\text{量子干涉項（明暗條紋來源）}}$$</div>
-          </li>
-          <li><strong>加裝路徑偵測器後干涉條紋消失（波函數塌縮／互補原理）：</strong>
-            若在狹縫旁放置偵測器試圖確認「電子究竟走哪一條狹縫」（取得路徑資訊 Which-way information），電子會被迫塌縮到其中一條路徑，後方螢幕的<strong>干涉條紋立刻消失</strong>，退化成兩條單狹縫直接相加的古典粒子分布：
-            <div class="formula-box">$$P_{\text{觀測}}(x) = |\psi_1(x)|^2 + |\psi_2(x)|^2$$</div>
-          </li>
+          <li><strong>加裝路徑偵測器後干涉消失：</strong>一旦取得電子走哪一條狹縫的路徑資訊，干涉條紋消失，退化為古典相加 $P_{\text{觀測}}(x) = |\psi_1(x)|^2 + |\psi_2(x)|^2$。</li>
         </ol>
 
-        <!-- 互動動畫：電子雙狹縫實驗模擬器 -->
         <div class="sim-box" style="margin: 18px 0;">
           <div class="sim-header">
             <span class="sim-title">互動動畫模擬：電子雙狹縫實驗（單顆電子累積 vs. 路徑偵測器）</span>
@@ -755,26 +668,90 @@
         </div>
       </div>
 
-      <h3>3. 古典物理 vs. 量子物理、以及兩大學派的最終統一</h3>
       <div class="vs-grid">
         <div class="vs-card">
           <h4>古典物理（決定論）</h4>
-          <p>科學的目的是預測未來現象。在古典牛頓力學中，只要初始條件完全相同，每一次實驗都能精準預測出<strong>唯一確定的運動軌跡</strong>。</p>
+          <p>初始條件相同時，能精準預測唯一確定的未來軌跡。</p>
         </div>
         <div class="vs-card">
           <h4>量子物理（機率論）</h4>
-          <p>即使準備了<strong>完全相同條件的電子</strong>，量子力學也只能提供測量結果的<strong>「機率分布」</strong>，無法預言單一顆電子下一次究竟會落在哪一點。</p>
+          <p>即使初始條件完全相同，也只能預測測量結果的<strong>機率分布</strong>。</p>
         </div>
       </div>
 
       <div class="callout">
-        <span class="callout-title">歷史大統一：海森堡派（矩陣） vs. 薛丁格派（波動）</span>
-        1925～1926 年間，物理學界曾爆發激烈爭論：
-        <ul>
-          <li><strong>海森堡派：</strong>認為「真相永遠只有一個——<strong>矩陣</strong>！不連續的量子躍遷才是本質。」</li>
-          <li><strong>薛丁格派：</strong>認為「真相永遠只有一個——<strong>波動</strong>！連續的波函數才是本質。」</li>
-        </ul>
-        <strong>結局：</strong>雖然兩派的出發點與計算過程看起來截然不同，但計算出的所有物理結果（如氫原子光譜）<strong>完全相同</strong>！後來薛丁格與狄拉克在數學上嚴格證明了矩陣力學與波動力學是完全等價的兩種表現形式。
+        <span class="callout-title">海森堡派（矩陣） vs. 薛丁格派（波動）</span>
+        兩派曾就「矩陣」與「波動」何者為唯一真相爭論，但計算出的物理預測完全相同，後在數學上證明兩者等價。
+      </div>
+    </section>
+
+    <!-- ==================== 第 14 週 / 第十三課（新增簡報完整講解） ==================== -->
+    <section id="week14" class="week-card">
+      <span class="week-badge">第 14 週 / 第十三課（薛丁格的貓與電子雲）</span>
+      <h2>量子疊加態、薛丁格的貓與波函數原子觀（電子雲）</h2>
+      <p>本單元接續機率詮釋，討論<strong>量子疊加狀態</strong>、薛丁格（1887–1961）於 1935 年提出的<strong>「薛丁格的貓」</strong>思想實驗，以及以<strong>機率分布（電子雲）</strong>取代波耳固定圓軌的現代原子圖像。</p>
+
+      <h3>1. 單一固有狀態 vs. 疊加（混合）狀態</h3>
+      <ul>
+        <li><strong>單一量子狀態（固有狀態）：</strong>若觀測前電子處於單一能量固有態 $\psi = \psi_1$，每次觀測能量得到的結果都會是同一個值 $E_1$。</li>
+        <li><strong>疊加態（Superposition / 混合狀態）：</strong>若觀測前處於多個固有態的線性疊加：
+          <div class="formula-box">$$\psi = C_1\psi_1 + C_2\psi_2 + \cdots + C_N\psi_N$$</div>
+          觀測能量時會隨機得到其中一個固有值（$E_1$ 或 $\cdots$ 或 $E_N$）。
+        </li>
+        <li><strong>磁場中電子自旋疊加範例：</strong>將電子放入非零磁場（$\text{磁場} \neq 0$），自旋方向可分為 `up` 與 `down`。觀測前狀態可寫為 $\psi = C_1\psi_{\text{up}} + C_2\psi_{\text{down}}$，依量子論：
+          <div class="formula-box">$$\text{自旋 up 觀測機率} = |C_1|^2 \quad , \qquad \text{自旋 down 觀測機率} = |C_2|^2$$</div>
+        </li>
+      </ul>
+
+      <h3>2. 薛丁格的貓思想實驗（1935 年）</h3>
+      <ul>
+        <li><strong>背景與目的：</strong>薛丁格不滿意波函數機率解釋帶來的反直覺推論，1935 年建議「薛丁格的貓」概念以凸顯量子疊加的奇特之處。</li>
+        <li><strong>實驗情境：</strong>箱子內有「一隻貓、毒藥瓶、放射性元素與觀測器」。放射性元素在 1 小時內以 $50\%$ 機率衰變放放射線；若放放射線，毒藥瓶打破、貓會死。</li>
+        <li><strong>核心問題：</strong>開箱子等一小時後、<strong>開箱前貓的狀態怎麼樣？</strong>（在疊加觀點下，觀測前處於「活與死的疊加」，直到開箱觀測才確定為活或死。）</li>
+      </ul>
+
+      <h3>3. 古典／波耳原子觀 vs. 薛丁格波函數原子觀（電子雲）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>波耳的原子觀</th>
+            <th>薛丁格以後的原子觀（波函數／電子雲）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>電子存在圖像</strong></td>
+            <td>沿特定圓周軌道（如 $n=4$）運行，強調「能在某些軌道、不能在其他軌道」。</td>
+            <td>以<strong>機率分布＝「電子雲」</strong>描述（顏色深／紅代表機率高，藍代表機率低）。</td>
+          </tr>
+          <tr>
+            <td><strong>量子數描述</strong></td>
+            <td>只由單一量子數 $n$ 描述軌道。</td>
+            <td>氫原子內電子量子態以 <strong>3 個量子數 $(l, m, n)$</strong> 記述（忽略自旋），與機率分布形狀有關。</td>
+          </tr>
+          <tr>
+            <td><strong>軌域類型示例</strong></td>
+            <td>無 $s$、$p$ 軌域形狀分類。</td>
+            <td>$n=1$ 僅 1 種球對稱的 <strong>$s$ 軌域</strong>；$n=2$ 有 4 種分布（<strong>$s$ 軌域 $\times 1$</strong>、<strong>$p$ 軌域 $\times 3$</strong>）。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 第 14 週互動動畫：電子雲軌域（1s, 2s, 2p）與自旋疊加 -->
+      <div class="sim-box">
+        <div class="sim-header">
+          <span class="sim-title">互動動畫模擬：波函數電子雲軌域（$1s$、$2s$、$2p$）機率分布</span>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="btn-orb-1s" onclick="setOrbital('1s')">n=1, l=0（s 軌域 ×1）</button>
+            <button class="sim-btn" id="btn-orb-2s" onclick="setOrbital('2s')">n=2, l=0（s 軌域）</button>
+            <button class="sim-btn" id="btn-orb-2p" onclick="setOrbital('2p')">n=2, l=1（p 軌域 ×3）</button>
+          </div>
+        </div>
+        <canvas id="canvas-w14" class="sim-canvas"></canvas>
+        <div class="sim-caption" id="caption-w14">
+          目前軌域：<strong>$n=1$（$s$ 軌域，球對稱）</strong> — 紅／亮色區域代表電子出現機率高，外圍漸淡代表機率低，取代波耳單一細線圓環的圖像。
+        </div>
       </div>
     </section>
 
@@ -787,7 +764,7 @@
         <div class="quiz-q">Q1. 為什麼波函數 $\psi(x)$ 不能直接當作實驗觀測值，而必須取 $|\psi(x)|^2 = \psi^*(x)\psi(x)$？</div>
         <button class="sim-btn" onclick="toggleAns('ans1')">顯示／隱藏解析</button>
         <div id="ans1" class="quiz-ans">
-          因為波函數 $\psi(x)$ 一般是<strong>複數</strong>（含有虛數 $i$），而實驗儀器能直接觀測到的物理量與機率密度必須是<strong>非負實數</strong>。複數乘以其共軛複數（$|z|^2 = z^*z$）後虛部會消去，成為可觀測的實數機率密度。
+          因為波函數 $\psi(x)$ 一般是<strong>複數</strong>（含虛數 $i$），而實驗儀器能直接觀測到的物理量與機率密度必須是<strong>非負實數</strong>；複數乘以其共軛複數（$|z|^2 = z^*z$）後虛部會消去，成為可觀測的實數機率密度。
         </div>
       </div>
 
@@ -801,10 +778,10 @@
       </div>
 
       <div class="quiz-item">
-        <div class="quiz-q">Q3. 德布羅意物質波與圓周軌道駐波條件 $2\pi r = n\lambda$ 說明了什麼物理現象？</div>
+        <div class="quiz-q">Q3. 薛丁格的貓與波函數原子觀（電子雲）分別說明了什麼？</div>
         <button class="sim-btn" onclick="toggleAns('ans3')">顯示／隱藏解析</button>
         <div id="ans3" class="quiz-ans">
-          電子物質波繞行圓周軌道一圈回到起點時，相位必須頭尾順利連接才能形成穩定駐波（非整數波長會因破壞性干涉抵消）。這直接對應到軌道角動量與能階的<strong>量子化（整數 $n$）</strong>。
+          「薛丁格的貓」是 1935 年用來凸顯量子疊加態在宏觀情境下反直覺推論的思想實驗；而波函數原子觀則以量子數 $(l,m,n)$ 與機率分布「電子雲」（如 $n=1$ 的 $s$ 軌域、$n=2$ 的 $s$ 軌域與 $p$ 軌域）取代波耳模型中固定圓軌的圖像。
         </div>
       </div>
 
@@ -818,7 +795,7 @@
     </section>
 
     <footer>
-      <p>《有趣的量子力學》第 10～13 週深度講義、互動模擬與期末必考指南｜Hosted on GitHub Pages</p>
+      <p>《有趣的量子力學》第 10～14 週完整講義、互動模擬與期末必考指南｜Hosted on GitHub Pages</p>
     </footer>
 
   </main>
@@ -851,7 +828,7 @@
     }
 
     // ==========================================
-    // 第 10 週動畫：光子觀測電子的位置與動量權衡
+    // 第 10 週動畫
     // ==========================================
     const c10 = document.getElementById('canvas-w10');
     const ctx10 = c10.getContext('2d');
@@ -865,9 +842,9 @@
       document.getElementById('btn-short-wave').classList.toggle('active', mode === 'short');
       const cap = document.getElementById('caption-w10');
       if (mode === 'long') {
-        cap.innerHTML = '目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\\Delta x$ 大，虛線光圈範圍寬）；但光子能量低，撞擊後電子幾乎維持原方向前進（$\\Delta p$ 小）。';
+        cap.innerHTML = '目前模式：<strong>長波長光（紅光）</strong> — 波紋寬大，代表位置解析度低（$\\Delta x$ 大）；但光子能量低，撞擊後電子幾乎維持原方向前進（$\\Delta p$ 小）。';
       } else {
-        cap.innerHTML = '目前模式：<strong>短波長光（藍紫光）</strong> — 波長極短，能精準定位電子（$\\Delta x$ 小，光圈緊縮）；但高能量光子猛烈撞擊電子，導致電子散射偏折劇烈（$\\Delta p$ 大）。';
+        cap.innerHTML = '目前模式：<strong>短波長光（藍紫光）</strong> — 波長極短，能精準定位電子（$\\Delta x$ 小）；但高能量光子猛烈撞擊電子，導致電子散射偏折劇烈（$\\Delta p$ 大）。';
       }
       if (window.MathJax) MathJax.typesetPromise([cap]);
     }
@@ -963,7 +940,7 @@
     }
 
     // ==========================================
-    // 第 11 週動畫：圓周駐波量子化
+    // 第 11 週動畫
     // ==========================================
     const c11 = document.getElementById('canvas-w11');
     const ctx11 = c11.getContext('2d');
@@ -1051,7 +1028,7 @@
     }
 
     // ==========================================
-    // 第 12 週動畫：束縛態波函數與機率密度
+    // 第 12 週動畫
     // ==========================================
     const c12 = document.getElementById('canvas-w12');
     const ctx12 = c12.getContext('2d');
@@ -1136,7 +1113,7 @@
     }
 
     // ==========================================
-    // 第 13 週動畫：複平面上的 z、共軛複數 z* 與 |z|² = z*z
+    // 第 13 週動畫：複平面
     // ==========================================
     const c13 = document.getElementById('canvas-w13');
     const ctx13 = c13.getContext('2d');
@@ -1255,7 +1232,7 @@
     }
 
     // ==========================================
-    // 期末必考專區動畫：電子雙狹縫實驗模擬器
+    // 雙狹縫實驗模擬器
     // ==========================================
     const cDS = document.getElementById('canvas-ds');
     const ctxDS = cDS.getContext('2d');
@@ -1418,11 +1395,99 @@
       requestAnimationFrame(drawDoubleSlit);
     }
 
+    // ==========================================
+    // 第 14 週動畫：電子雲軌域（1s, 2s, 2p）
+    // ==========================================
+    const c14 = document.getElementById('canvas-w14');
+    const ctx14 = c14.getContext('2d');
+    let orbitalType = '1s';
+
+    function setOrbital(type) {
+      orbitalType = type;
+      ['1s', '2s', '2p'].forEach(t => {
+        document.getElementById(`btn-orb-${t}`).classList.toggle('active', t === type);
+      });
+      const cap = document.getElementById('caption-w14');
+      if (type === '1s') {
+        cap.innerHTML = '目前軌域：<strong>$n=1$（$s$ 軌域，球對稱）</strong> — 紅／亮色區域代表電子出現機率高，外圍漸淡代表機率低，取代波耳單一細線圓環的圖像。';
+      } else if (type === '2s') {
+        cap.innerHTML = '目前軌域：<strong>$n=2$（$s$ 軌域，球對稱含節面）</strong> — 呈現內外分層的球狀機率分布，與波耳 $n=2$ 圓軌相比，電子分布具有空間機率密度而非固定細線。';
+      } else {
+        cap.innerHTML = '目前軌域：<strong>$n=2$（$p$ 軌域，啞鈴狀方向性）</strong> — $n=2$ 共有 4 種電子雲分布（$1$ 個 $s$ 軌域與 $3$ 個 $p$ 軌域），圖示展示上下葉瓣機率分布。';
+      }
+      if (window.MathJax) MathJax.typesetPromise([cap]);
+    }
+
+    function drawW14() {
+      const { w, h } = resizeCanvas(c14);
+      ctx14.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const maxR = Math.min(w, h) * 0.42;
+
+      // 原子核
+      ctx14.fillStyle = '#fbbf24';
+      ctx14.beginPath();
+      ctx14.arc(cx, cy, 5, 0, Math.PI * 2);
+      ctx14.fill();
+
+      // 以機率密度抽樣繪製電子雲點陣
+      const dots = 1200;
+      for (let i = 0; i < dots; i++) {
+        let px, py, prob;
+        if (orbitalType === '1s') {
+          const r = Math.random() * maxR;
+          const theta = Math.random() * Math.PI * 2;
+          const rn = r / maxR;
+          prob = Math.exp(-4.5 * rn);
+          if (Math.random() < prob) {
+            px = cx + r * Math.cos(theta);
+            py = cy + r * Math.sin(theta);
+            ctx14.fillStyle = prob > 0.35 ? 'rgba(248, 113, 113, 0.65)' : 'rgba(56, 189, 248, 0.45)';
+            ctx14.fillRect(px, py, 2.2, 2.2);
+          }
+        } else if (orbitalType === '2s') {
+          const r = Math.random() * maxR;
+          const theta = Math.random() * Math.PI * 2;
+          const rn = r / maxR;
+          const psi = (2 - 5 * rn) * Math.exp(-2.2 * rn);
+          prob = Math.min(1, psi * psi * 0.45);
+          if (Math.random() < prob) {
+            px = cx + r * Math.cos(theta);
+            py = cy + r * Math.sin(theta);
+            ctx14.fillStyle = prob > 0.18 ? 'rgba(248, 113, 113, 0.65)' : 'rgba(56, 189, 248, 0.45)';
+            ctx14.fillRect(px, py, 2.2, 2.2);
+          }
+        } else {
+          // 2p 軌域（上下 lobes）
+          const dx = (Math.random() * 2 - 1) * maxR * 0.75;
+          const dy = (Math.random() * 2 - 1) * maxR;
+          const yn = dy / maxR;
+          const xn = dx / maxR;
+          prob = Math.min(1, 5.5 * yn * yn * Math.exp(-5 * (xn * xn + yn * yn)));
+          if (Math.random() < prob) {
+            px = cx + dx;
+            py = cy + dy;
+            ctx14.fillStyle = prob > 0.25 ? 'rgba(248, 113, 113, 0.68)' : 'rgba(168, 85, 247, 0.5)';
+            ctx14.fillRect(px, py, 2.2, 2.2);
+          }
+        }
+      }
+
+      ctx14.fillStyle = '#e2e8f0';
+      ctx14.font = '12px sans-serif';
+      ctx14.fillText('紅／亮區：機率高 藍／紫區：機率低', 16, 22);
+
+      requestAnimationFrame(drawW14);
+    }
+
     drawW10();
     drawW11();
     drawW12();
     drawW13();
     drawDoubleSlit();
+    drawW14();
   </script>
 </body>
 </html>
